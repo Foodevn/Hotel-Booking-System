@@ -7,7 +7,10 @@ using System.Threading.Tasks;
 
 namespace DataAccess.Repository.IRepository
 {
-    public interface IPaymentRepository: IRepository<Payment>
+    public interface IPaymentRepository : IRepository<Payment>
     {
+        void Update(Payment obj);
+        void Save();
+
     }
 }

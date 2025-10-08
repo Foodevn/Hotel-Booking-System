@@ -1,0 +1,226 @@
+@{
+    ViewData["Title"] = "Tạo phòng từ Factory Pattern";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="card mb-4 border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-gear-fill"></i> Tạo phòng từ Factory Pattern
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Info Alert -->
+                    <div class="alert alert-info">
+                        <h6 class="alert-heading">
+                            <i class="bi bi-lightbulb-fill"></i> Factory Pattern là gì?
+                        </h6>
+                        <p class="mb-0">
+                            Factory Pattern là một mẫu thiết kế (Design Pattern) cho phép tạo đối tượng mà không cần
+                            chỉ định chính xác class của đối tượng đó. Hệ thống sẽ tự động áp dụng các thuộc tính
+                            mặc định cho từng loại phòng.
+                        </p>
+                    </div>
+
+                    <form asp-action="CreateFromFactory" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="roomType" class="form-label fw-bold">
+                                    <i class="bi bi-card-list"></i> Loại phòng
+                                </label>
+                                <select name="roomType" id="roomType" class="form-select" required>
+                                    <option value="">-- Chọn loại phòng --</option>
+                                    @if (ViewBag.RoomTypes != null)
+                                    {
+                                        @foreach (var type in ViewBag.RoomTypes)
+                                        {
+                                            <option value="@type">@type</option>
+                                        }
+                                    }
+                                </select>
+                                <small class="text-muted">Factory sẽ tự động thiết lập giá và thuộc tính cho loại phòng
+                                    này</small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="roomNumber" class="form-label fw-bold">
+                                    <i class="bi bi-door-closed"></i> Số phòng
+                                </label>
+                                <input type="text" name="roomNumber" id="roomNumber" class="form-control"
+                                    placeholder="Ví dụ: 101" required />
+                                <small class="text-muted">Định dạng: Tầng + Số thứ tự (101, 201, 305...)</small>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="floor" class="form-label fw-bold">
+                                    <i class="bi bi-building"></i> Tầng
+                                </label>
+                                <input type="number" name="floor" id="floor" class="form-control" value="1" min="1"
+                                    max="50" required />
+                                <small class="text-muted">Tầng của phòng (1-50)</small>
+                            </div>
+                        </div>
+
+                        <!-- Room Type Info Display -->
+                        <div id="roomTypeInfo" class="alert alert-light" style="display: none;">
+                            <h6 class="fw-bold">Thông tin loại phòng:</h6>
+                            <div id="typeDescription"></div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-gear-fill"></i> Tạo phòng từ Factory
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Room Types Information -->
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h6 class="mb-0">
+                        <i class="bi bi-info-circle"></i> Thông tin các loại phòng
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6 class="text-primary">
+                                <i class="bi bi-door-closed"></i> Single Room
+                            </h6>
+                            <ul class="small">
+                                <li>Phòng đơn tiêu chuẩn</li>
+                                <li>1 giường đơn</li>
+                                <li>Diện tích: 20m²</li>
+                                <li>Giá mặc định: ~500,000 VNĐ</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6 class="text-primary">
+                                <i class="bi bi-door-open"></i> Double Room
+                            </h6>
+                            <ul class="small">
+                                <li>Phòng đôi rộng rãi</li>
+                                <li>1 giường đôi hoặc 2 giường đơn</li>
+                                <li>Diện tích: 30m²</li>
+                                <li>Giá mặc định: ~800,000 VNĐ</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6 class="text-primary">
+                                <i class="bi bi-star-fill"></i> Suite Room
+                            </h6>
+                            <ul class="small">
+                                <li>Phòng cao cấp</li>
+                                <li>Phòng khách riêng</li>
+                                <li>Diện tích: 50m²</li>
+                                <li>Giá mặc định: ~1,500,000 VNĐ</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6 class="text-primary">
+                                <i class="bi bi-gem"></i> Deluxe Room
+                            </h6>
+                            <ul class="small">
+                                <li>Phòng sang trọng nhất</li>
+                                <li>Tiện nghi 5 sao</li>
+                                <li>Diện tích: 70m²</li>
+                                <li>Giá mặc định: ~2,500,000 VNĐ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Methods -->
+            <div class="card border-info mt-3">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">
+                        <i class="bi bi-tools"></i> Phương thức tạo phòng khác
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-2 mb-md-0">
+                            <a asp-action="Create" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-plus-circle"></i> Tạo phòng thủ công
+                            </a>
+                            <small class="text-muted d-block mt-2">Nhập đầy đủ thông tin phòng</small>
+                        </div>
+                        <div class="col-md-6">
+                            <a asp-action="BulkCreate" class="btn btn-outline-success w-100">
+                                <i class="bi bi-collection-fill"></i> Tạo hàng loạt
+                            </a>
+                            <small class="text-muted d-block mt-2">Tạo nhiều phòng cùng lúc</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('roomType').addEventListener('change', function () {
+            const roomType = this.value;
+            const infoDiv = document.getElementById('roomTypeInfo');
+            const descDiv = document.getElementById('typeDescription');
+
+            if (roomType) {
+                let description = '';
+                let price = '';
+
+                switch (roomType) {
+                    case 'Single':
+                        description = 'Phòng đơn tiêu chuẩn với 1 giường đơn';
+                        price = '~500,000 VNĐ';
+                        break;
+                    case 'Double':
+                        description = 'Phòng đôi rộng rãi với giường đôi';
+                        price = '~800,000 VNĐ';
+                        break;
+                    case 'Suite':
+                        description = 'Phòng cao cấp với phòng khách riêng';
+                        price = '~1,500,000 VNĐ';
+                        break;
+                    case 'Deluxe':
+                        description = 'Phòng sang trọng với tiện nghi 5 sao';
+                        price = '~2,500,000 VNĐ';
+                        break;
+                }
+
+                descDiv.innerHTML = `
+                        <p class="mb-1"><strong>Mô tả:</strong> ${description}</p>
+                        <p class="mb-0"><strong>Giá tham khảo:</strong> <span class="text-success">${price}</span></p>
+                    `;
+                infoDiv.style.display = 'block';
+            } else {
+                infoDiv.style.display = 'none';
+            }
+        });
+
+        // Auto-suggest room number based on floor
+        document.getElementById('floor').addEventListener('input', function () {
+            const floor = this.value;
+            const roomNumberInput = document.getElementById('roomNumber');
+
+            if (floor && !roomNumberInput.value) {
+                roomNumberInput.placeholder = `Ví dụ: ${floor}01, ${floor}02...`;
+            }
+        });
+    </script>
+}

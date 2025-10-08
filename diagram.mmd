@@ -3,11 +3,13 @@ erDiagram
         int Id PK
         string Name
         string Email
+        string Password
         string Role
     }
 
     ROOMS {
         int Id PK
+        string RoomNumber
         string Type
         decimal Price
         string Status
@@ -17,8 +19,8 @@ erDiagram
         int Id PK
         int UserId FK
         int RoomId FK
-        datetime CheckIn
-        datetime CheckOut
+        datetime CheckInDate
+        datetime CheckOutDate
         string Status
     }
 
@@ -27,6 +29,8 @@ erDiagram
         int BookingId FK
         decimal Amount
         string Method
+        string PaymentStatus
+        datetime PaymentDate
     }
 
     %% Relationships

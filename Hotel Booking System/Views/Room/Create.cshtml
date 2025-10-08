@@ -1,0 +1,126 @@
+@model Models.CreateRoomViewModel
+
+@{
+    ViewData["Title"] = "Tạo phòng mới";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="card mb-4 border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-plus-circle-fill"></i> Tạo phòng mới
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="RoomNumber" class="form-label fw-bold">
+                                    <i class="bi bi-door-closed"></i> Số phòng
+                                </label>
+                                <input asp-for="RoomNumber" class="form-control" placeholder="Ví dụ: 101" />
+                                <span asp-validation-for="RoomNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Type" class="form-label fw-bold">
+                                    <i class="bi bi-card-list"></i> Loại phòng
+                                </label>
+                                <select asp-for="Type" class="form-select">
+                                    <option value="">-- Chọn loại phòng --</option>
+                                    <option value="Single">Single (Đơn)</option>
+                                    <option value="Double">Double (Đôi)</option>
+                                    <option value="Suite">Suite (Cao cấp)</option>
+                                    <option value="Deluxe">Deluxe (Sang trọng)</option>
+                                </select>
+                                <span asp-validation-for="Type" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Price" class="form-label fw-bold">
+                                    <i class="bi bi-currency-dollar"></i> Giá phòng (VNĐ)
+                                </label>
+                                <input asp-for="Price" type="number" class="form-control" step="1000" placeholder="500000" />
+                                <span asp-validation-for="Price" class="text-danger small"></span>
+                                <small class="text-muted">Giá từ 100,000 đến 10,000,000 VNĐ</small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Status" class="form-label fw-bold">
+                                    <i class="bi bi-info-circle"></i> Trạng thái
+                                </label>
+                                <select asp-for="Status" class="form-select">
+                                    <option value="Available">Available (Trống)</option>
+                                    <option value="Occupied">Occupied (Đang sử dụng)</option>
+                                    <option value="Maintenance">Maintenance (Bảo trì)</option>
+                                    <option value="Reserved">Reserved (Đã đặt)</option>
+                                </select>
+                                <span asp-validation-for="Status" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-lightbulb"></i> <strong>Gợi ý:</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>Số phòng nên theo định dạng: Tầng + Số thứ tự (Ví dụ: 101, 201, 305)</li>
+                                <li>Mỗi loại phòng có mức giá khác nhau</li>
+                                <li>Phòng mới tạo thường để trạng thái "Available"</li>
+                            </ul>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-save"></i> Tạo phòng
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Alternative Methods -->
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">
+                        <i class="bi bi-magic"></i> Cách tạo phòng khác
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <div class="d-grid">
+                                <a asp-action="CreateFromFactory" class="btn btn-outline-primary">
+                                    <i class="bi bi-gear-fill"></i> Tạo từ Factory Pattern
+                                </a>
+                            </div>
+                            <small class="text-muted d-block mt-2">Sử dụng mẫu thiết kế Factory để tạo phòng</small>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <a asp-action="BulkCreate" class="btn btn-outline-success">
+                                    <i class="bi bi-collection-fill"></i> Tạo hàng loạt
+                                </a>
+                            </div>
+                            <small class="text-muted d-block mt-2">Tạo nhiều phòng cùng lúc</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

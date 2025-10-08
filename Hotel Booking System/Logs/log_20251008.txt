@@ -425,3 +425,185 @@ Source: RoomService
 Message: Search completed with 5 results
 ========================================
 
+========================================
+Timestamp: 2025-10-08 16:28:23.891
+Level: INFO
+Source: Program
+Message: Application starting...
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:23.921
+Level: INFO
+Source: Program
+Message: Database context configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:23.921
+Level: INFO
+Source: Program
+Message: Repositories and Services registered
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:23.923
+Level: INFO
+Source: Program
+Message: Authentication and Authorization configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:23.984
+Level: INFO
+Source: Program
+Message: Application built successfully. Environment: Development
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:24.034
+Level: INFO
+Source: Program
+Message: Application started successfully and ready to handle requests
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:24.035
+Level: INFO
+Source: Program
+Message: ================================================================================
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:40.559
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:43.143
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Rooms - Redirected to Room controller
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:43.629
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:43.991
+Level: INFO
+Source: RoomService
+Message: Search completed with 5 results
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:28:46.575
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Room Details - Room 101
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:30:19.076
+Level: DATABASE
+Source: DataAccess
+Message: Operation: UPDATE - Table: Rooms - Details: Room 101 updated
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:30:19.077
+Level: INFO
+Source: RoomService
+Message: Room 101 updated successfully
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:30:19.078
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Update Room - Updated room 101
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:30:19.087
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:30:19.089
+Level: INFO
+Source: RoomService
+Message: Search completed with 5 results
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:31:17.804
+Level: WARNING
+Source: RoomService
+Message: Room number 101 already exists
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:31:25.345
+Level: DATABASE
+Source: DataAccess
+Message: Operation: INSERT - Table: Rooms - Details: Room 104 created
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:31:25.346
+Level: INFO
+Source: RoomService
+Message: Room 104 created successfully
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:31:25.346
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Create Room - Created room 104 - Type: Double
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:31:25.352
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:31:25.356
+Level: INFO
+Source: RoomService
+Message: Search completed with 6 results
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:32:36.228
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:32:38.879
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Bookings - Viewed bookings management page
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:34:11.473
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Bookings - Viewed bookings management page
+========================================
+

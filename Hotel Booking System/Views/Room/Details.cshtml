@@ -1,0 +1,268 @@
+@model Models.Room
+
+@{
+    ViewData["Title"] = "Chi tiết phòng";
+    var statusClass = Model.Status switch
+    {
+        "Available" => "success",
+        "Occupied" => "danger",
+        "Maintenance" => "warning",
+        "Reserved" => "info",
+        _ => "secondary"
+    };
+
+    var statusText = Model.Status switch
+    {
+        "Available" => "Trống",
+        "Occupied" => "Đang sử dụng",
+        "Maintenance" => "Bảo trì",
+        "Reserved" => "Đã đặt",
+        _ => Model.Status
+    };
+
+    var typeIcon = Model.Type switch
+    {
+        "Single" => "bi-door-closed",
+        "Double" => "bi-door-open",
+        "Suite" => "bi-star-fill",
+        "Deluxe" => "bi-gem",
+        _ => "bi-building"
+    };
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Header -->
+            <div class="card mb-4 border-info">
+                <div class="card-header bg-info text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">
+                            <i class="bi bi-info-circle-fill"></i> Chi tiết phòng
+                        </h4>
+                        <span class="badge bg-@statusClass fs-6">
+                            <i class="bi bi-circle-fill"></i> @statusText
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Room Image/Icon -->
+                        <div class="col-md-4 text-center mb-4 mb-md-0">
+                            <div class="p-5 bg-light rounded">
+                                <i class="bi @typeIcon text-primary" style="font-size: 8rem;"></i>
+                                <h3 class="mt-3">Phòng @Model.RoomNumber</h3>
+                            </div>
+                        </div>
+
+                        <!-- Room Details -->
+                        <div class="col-md-8">
+                            <h5 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-card-text"></i> Thông tin phòng
+                            </h5>
+
+                            <div class="row mb-3">
+                                <div class="col-sm-4 fw-bold text-muted">
+                                    <i class="bi bi-hash"></i> Mã phòng:
+                                </div>
+                                <div class="col-sm-8">
+                                    <span class="badge bg-dark">#@Model.Id</span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-sm-4 fw-bold text-muted">
+                                    <i class="bi bi-door-closed"></i> Số phòng:
+                                </div>
+                                <div class="col-sm-8">
+                                    <h5 class="mb-0">@Model.RoomNumber</h5>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-sm-4 fw-bold text-muted">
+                                    <i class="bi @typeIcon"></i> Loại phòng:
+                                </div>
+                                <div class="col-sm-8">
+                                    <span class="badge bg-primary fs-6">@Model.Type</span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-sm-4 fw-bold text-muted">
+                                    <i class="bi bi-currency-dollar"></i> Giá phòng:
+                                </div>
+                                <div class="col-sm-8">
+                                    <h4 class="text-success mb-0">@Model.Price.ToString("N0") VNĐ</h4>
+                                    <small class="text-muted">/ đêm</small>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-sm-4 fw-bold text-muted">
+                                    <i class="bi bi-info-circle"></i> Trạng thái:
+                                </div>
+                                <div class="col-sm-8">
+                                    <span class="badge bg-@statusClass fs-6">
+                                        <i class="bi bi-circle-fill"></i> @statusText
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Type Description -->
+                    <hr class="my-4">
+                    <div class="alert alert-light">
+                        <h6 class="alert-heading">
+                            <i class="bi bi-bookmark-star"></i> Mô tả loại phòng
+                        </h6>
+                        @switch (Model.Type)
+                        {
+                            case "Single":
+                                <p class="mb-0">
+                                    <strong>Phòng Đơn:</strong> Phòng tiêu chuẩn dành cho 1 người, bao gồm 1 giường đơn,
+                                    tivi, điều hòa, và các tiện nghi cơ bản.
+                                </p>
+                                break;
+                            case "Double":
+                                <p class="mb-0">
+                                    <strong>Phòng Đôi:</strong> Phòng rộng rãi dành cho 2 người, bao gồm 1 giường đôi hoặc 2
+                                    giường đơn,
+                                    tivi, điều hòa, minibar và các tiện nghi đầy đủ.
+                                </p>
+                                break;
+                            case "Suite":
+                                <p class="mb-0">
+                                    <strong>Phòng Suite:</strong> Phòng cao cấp với không gian rộng lớn, phòng khách riêng,
+                                    phòng ngủ sang trọng, tivi LED lớn, minibar đầy đủ, và view đẹp.
+                                </p>
+                                break;
+                            case "Deluxe":
+                                <p class="mb-0">
+                                    <strong>Phòng Deluxe:</strong> Phòng sang trọng nhất với thiết kế hiện đại,
+                                    đầy đủ tiện nghi 5 sao, jacuzzi, ban công riêng và dịch vụ VIP.
+                                </p>
+                                break;
+                            default:
+                                <p class="mb-0">Thông tin chi tiết về loại phòng.</p>
+                                break;
+                        }
+                    </div>
+
+                    <!-- Booking History (if available) -->
+                    @if (Model.Bookings != null && Model.Bookings.Any())
+                    {
+                        <hr class="my-4">
+                        <h5 class="mb-3">
+                            <i class="bi bi-calendar-check"></i> Lịch sử đặt phòng
+                        </h5>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Mã đặt phòng</th>
+                                        <th>Khách hàng</th>
+                                        <th>Ngày nhận</th>
+                                        <th>Ngày trả</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model.Bookings.OrderByDescending(b => b.CheckInDate).Take(5))
+                                    {
+                                        <tr>
+                                            <td>#@booking.Id</td>
+                                            <td>User #@booking.UserId</td>
+                                            <td>@booking.CheckInDate.ToString("dd/MM/yyyy")</td>
+                                            <td>@booking.CheckOutDate.ToString("dd/MM/yyyy")</td>
+                                            <td>
+                                                <span class="badge bg-info">@booking.Status</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <hr class="my-4">
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Phòng này chưa có lịch sử đặt phòng.
+                        </div>
+                    }
+
+                    <!-- Actions -->
+                    <hr class="my-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Quay lại danh sách
+                        </a>
+                        <div>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2">
+                                    <i class="bi bi-pencil-square"></i> Chỉnh sửa
+                                </a>
+                                <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                                    <i class="bi bi-trash"></i> Xóa phòng
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info Cards -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card border-success">
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                <i class="bi bi-stars text-success"></i> Tiện ích phòng
+                            </h6>
+                            <ul class="mb-0">
+                                <li><i class="bi bi-wifi"></i> WiFi miễn phí</li>
+                                <li><i class="bi bi-tv"></i> TV màn hình phẳng</li>
+                                <li><i class="bi bi-snow2"></i> Điều hòa nhiệt độ</li>
+                                <li><i class="bi bi-droplet"></i> Nước nóng 24/7</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card border-primary">
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                <i class="bi bi-info-square text-primary"></i> Thông tin thêm
+                            </h6>
+                            <ul class="mb-0">
+                                <li>Check-in: 14:00</li>
+                                <li>Check-out: 12:00</li>
+                                <li>Không hút thuốc</li>
+                                <li>Cho phép hủy miễn phí 24h trước</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Form (hidden) -->
+<form id="deleteForm" asp-action="Delete" method="post" style="display: none;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+</form>
+
+@section Scripts {
+    <script>
+        function confirmDelete() {
+            if (confirm('Bạn có chắc chắn muốn XÓA phòng @Model.RoomNumber?\n\nHành động này không thể hoàn tác!')) {
+                document.getElementById('deleteForm').submit();
+            }
+        }
+    </script>
+}

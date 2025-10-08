@@ -1,0 +1,35 @@
+erDiagram
+    USERS {
+        int Id PK
+        string Name
+        string Email
+        string Role
+    }
+
+    ROOMS {
+        int Id PK
+        string Type
+        decimal Price
+        string Status
+    }
+
+    BOOKINGS {
+        int Id PK
+        int UserId FK
+        int RoomId FK
+        datetime CheckIn
+        datetime CheckOut
+        string Status
+    }
+
+    PAYMENTS {
+        int Id PK
+        int BookingId FK
+        decimal Amount
+        string Method
+    }
+
+    %% Relationships
+    USERS ||--o{ BOOKINGS : "makes"
+    ROOMS ||--o{ BOOKINGS : "reserved for"
+    BOOKINGS ||--|| PAYMENTS : "has"

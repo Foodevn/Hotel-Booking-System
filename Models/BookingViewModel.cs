@@ -55,9 +55,51 @@ namespace Models
         public decimal TotalPrice { get; set; }
         public string? Status { get; set; }
 
+        // Customer info (for admin)
+        public string? CustomerName { get; set; }
+        public string? CustomerEmail { get; set; }
+
         // Cho payment
         public int? PaymentId { get; set; }
         public string? PaymentMethod { get; set; }
         public string? PaymentStatus { get; set; }
+    }
+
+    /// <summary>
+    /// ViewModel cho Admin quản lý bookings
+    /// </summary>
+    public class AdminBookingManagementViewModel
+    {
+        public IEnumerable<BookingDetailViewModel>? Bookings { get; set; }
+        public string? SelectedStatus { get; set; }
+        public string? SearchTerm { get; set; }
+        public DateTime? FromDate { get; set; }
+        public DateTime? ToDate { get; set; }
+
+        // Statistics
+        public int TotalBookings => Bookings?.Count() ?? 0;
+        public int PendingCount => Bookings?.Count(b => b.Status == "Pending") ?? 0;
+        public int ConfirmedCount => Bookings?.Count(b => b.Status == "Confirmed") ?? 0;
+        public int CancelledCount => Bookings?.Count(b => b.Status == "Cancelled") ?? 0;
+        public int CompletedCount => Bookings?.Count(b => b.Status == "Completed") ?? 0;
+    }
+
+    /// <summary>
+    /// ViewModel cho Admin Dashboard
+    /// </summary>
+    public class AdminDashboardViewModel
+    {
+        public int TotalRooms { get; set; }
+        public int AvailableRooms { get; set; }
+        public int OccupiedRooms => TotalRooms - AvailableRooms;
+        public int TotalBookings { get; set; }
+        public int PendingBookings { get; set; }
+        public int ConfirmedBookings { get; set; }
+        public int TotalUsers { get; set; }
+
+        public IEnumerable<BookingDetailViewModel>? RecentBookings { get; set; }
+
+        // Calculated properties
+        public decimal OccupancyRate => TotalRooms > 0 ? (decimal)OccupiedRooms / TotalRooms * 100 : 0;
     }
 }

@@ -789,3 +789,409 @@ Source: BookingService
 Message: Fetching bookings for user: 2
 ========================================
 
+========================================
+Timestamp: 2025-10-08 19:05:40.585
+Level: AUTH
+Source: Authentication
+Message: User: john_doe (ID: 2) - Action: Logout - Status: SUCCESS
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:05:40.586
+Level: INFO
+Source: AccountController
+Message: User john_doe logged out
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:06:15.568
+Level: WARNING
+Source: AccountController
+Message: Registration attempt with existing email: john@gmail.com
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:07:27.617
+Level: AUTH
+Source: Authentication
+Message: User: hp123@gmail.com (ID: 6) - Action: Register - Status: SUCCESS
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:07:27.618
+Level: INFO
+Source: AccountController
+Message: New user registered: phúc (hp123@gmail.com)
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:07:27.619
+Level: DATABASE
+Source: DataAccess
+Message: Operation: INSERT - Table: Users - Details: New customer registered: hp123@gmail.com
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:07:45.438
+Level: AUTH
+Source: Authentication
+Message: User: hp123@gmail.com (ID: Unknown) - Action: Login - Status: FAILED
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:07:45.439
+Level: WARNING
+Source: AccountController
+Message: Failed login attempt for email: hp123@gmail.com
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:07:50.440
+Level: AUTH
+Source: Authentication
+Message: User: hp123@gmail.com (ID: 6) - Action: Login - Status: SUCCESS
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:07:50.441
+Level: INFO
+Source: AccountController
+Message: User phúc (hp123@gmail.com) logged in successfully as Customer
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:08:00.117
+Level: AUTH
+Source: Authentication
+Message: User: phúc (ID: 6) - Action: Logout - Status: SUCCESS
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:08:00.117
+Level: INFO
+Source: AccountController
+Message: User phúc logged out
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:08:22.697
+Level: AUTH
+Source: Authentication
+Message: User: admin@hotel.com (ID: 1) - Action: Login - Status: SUCCESS
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:08:22.697
+Level: INFO
+Source: AccountController
+Message: User admin (admin@hotel.com) logged in successfully as Admin
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:08:22.704
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:08:25.063
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:08:28.600
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Rooms - Redirected to Room controller
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:08:28.607
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:08:28.636
+Level: INFO
+Source: RoomService
+Message: Search completed with 6 results
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:08:33.596
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Bookings - Viewed bookings management page
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:27.922
+Level: INFO
+Source: Program
+Message: Application starting...
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:27.953
+Level: INFO
+Source: Program
+Message: Database context configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:27.953
+Level: INFO
+Source: Program
+Message: Repositories and Services registered
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:27.955
+Level: INFO
+Source: Program
+Message: Authentication and Authorization configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:28.014
+Level: INFO
+Source: Program
+Message: Application built successfully. Environment: Development
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:28.080
+Level: INFO
+Source: Program
+Message: Application started successfully and ready to handle requests
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:28.081
+Level: INFO
+Source: Program
+Message: ================================================================================
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:35.692
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:35.693
+Level: INFO
+Source: RoomService
+Message: Fetching all rooms
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:36.082
+Level: INFO
+Source: RoomService
+Message: Fetching available rooms
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:36.134
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:36.156
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:36.159
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:36.175
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:39.867
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Bookings - Viewed bookings management page
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:15:39.868
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:02.951
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:02.951
+Level: INFO
+Source: RoomService
+Message: Fetching all rooms
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:02.956
+Level: INFO
+Source: RoomService
+Message: Fetching available rooms
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:02.959
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:02.962
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:02.964
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:02.967
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:04.659
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Rooms - Redirected to Room controller
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:04.666
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:04.672
+Level: INFO
+Source: RoomService
+Message: Search completed with 6 results
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:05.745
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:05.745
+Level: INFO
+Source: RoomService
+Message: Fetching all rooms
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:05.747
+Level: INFO
+Source: RoomService
+Message: Fetching available rooms
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:05.748
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:05.750
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:05.751
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:05.754
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:06.293
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Rooms - Redirected to Room controller
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:06.299
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:06.301
+Level: INFO
+Source: RoomService
+Message: Search completed with 6 results
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:06.672
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Bookings - Viewed bookings management page
+========================================
+
+========================================
+Timestamp: 2025-10-08 20:16:06.673
+Level: INFO
+Source: BookingService
+Message: Fetching all bookings
+========================================
+

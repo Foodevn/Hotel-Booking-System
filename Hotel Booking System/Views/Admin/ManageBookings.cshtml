@@ -1,0 +1,261 @@
+@model AdminBookingManagementViewModel
+
+@{
+    ViewData["Title"] = "Quản Lý Bookings";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h2><i class="fas fa-calendar-alt"></i> Quản Lý Đặt Phòng</h2>
+            <hr />
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Statistics Row -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-primary">
+                <div class="card-body text-center">
+                    <h3 class="text-primary">@Model.TotalBookings</h3>
+                    <p class="mb-0">Tổng Bookings</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card border-warning">
+                <div class="card-body text-center">
+                    <h3 class="text-warning">@Model.PendingCount</h3>
+                    <p class="mb-0">Pending</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card border-success">
+                <div class="card-body text-center">
+                    <h3 class="text-success">@Model.ConfirmedCount</h3>
+                    <p class="mb-0">Confirmed</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card border-info">
+                <div class="card-body text-center">
+                    <h3 class="text-info">@Model.CompletedCount</h3>
+                    <p class="mb-0">Completed</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-danger">
+                <div class="card-body text-center">
+                    <h3 class="text-danger">@Model.CancelledCount</h3>
+                    <p class="mb-0">Cancelled</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-filter"></i> Bộ Lọc</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="ManageBookings">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Trạng thái</label>
+                            <select name="status" class="form-select" asp-for="SelectedStatus">
+                                <option value="">Tất cả</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Tìm kiếm</label>
+                            <input type="text" name="searchTerm" class="form-control" 
+                                   placeholder="Tên khách, số phòng..." value="@Model.SearchTerm" />
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Từ ngày</label>
+                            <input type="date" name="fromDate" class="form-control" 
+                                   value="@Model.FromDate?.ToString("yyyy-MM-dd")" />
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Đến ngày</label>
+                            <input type="date" name="toDate" class="form-control" 
+                                   value="@Model.ToDate?.ToString("yyyy-MM-dd")" />
+                        </div>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <div class="form-group mb-3 w-100">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search"></i> Lọc
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="card shadow">
+        <div class="card-header bg-white">
+            <h5 class="mb-0"><i class="fas fa-list"></i> Danh Sách Bookings (@Model.Bookings?.Count() ?? 0)</h5>
+        </div>
+        <div class="card-body p-0">
+            @if (Model.Bookings != null && Model.Bookings.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Khách Hàng</th>
+                                <th>Phòng</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Số Đêm</th>
+                                <th>Tổng Tiền</th>
+                                <th>Trạng Thái</th>
+                                <th>Thanh Toán</th>
+                                <th>Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var booking in Model.Bookings)
+                            {
+                                var statusClass = booking.Status switch
+                                {
+                                    "Pending" => "warning",
+                                    "Confirmed" => "success",
+                                    "Cancelled" => "danger",
+                                    "Completed" => "info",
+                                    _ => "secondary"
+                                };
+
+                                <tr>
+                                    <td><strong>#@booking.BookingId</strong></td>
+                                    <td>
+                                        <i class="fas fa-user"></i> @booking.CustomerName
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-door-open text-primary"></i>
+                                        <strong>@booking.RoomNumber</strong><br />
+                                        <small class="text-muted">@booking.RoomType</small>
+                                    </td>
+                                    <td>@booking.CheckInDate.ToString("dd/MM/yyyy")</td>
+                                    <td>@booking.CheckOutDate.ToString("dd/MM/yyyy")</td>
+                                    <td>@booking.NumberOfNights đêm</td>
+                                    <td><strong>@booking.TotalPrice.ToString("N0") VNĐ</strong></td>
+                                    <td>
+                                        <span class="badge bg-@statusClass">@booking.Status</span>
+                                    </td>
+                                    <td>
+                                        @if (booking.PaymentId != null)
+                                        {
+                                            <span class="badge bg-@(booking.PaymentStatus == "Completed" ? "success" : "warning")">
+                                                @booking.PaymentStatus
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Chưa thanh toán</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="BookingDetails" asp-route-id="@booking.BookingId" 
+                                               class="btn btn-sm btn-outline-info" title="Xem chi tiết">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            @if (booking.Status == "Pending")
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-success" 
+                                                        onclick="updateStatus(@booking.BookingId, 'Confirmed')" 
+                                                        title="Xác nhận">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-outline-danger" 
+                                                        onclick="updateStatus(@booking.BookingId, 'Cancelled')" 
+                                                        title="Hủy">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            }
+                                            @if (booking.Status == "Confirmed")
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-primary" 
+                                                        onclick="updateStatus(@booking.BookingId, 'Completed')" 
+                                                        title="Hoàn thành">
+                                                    <i class="fas fa-check-double"></i>
+                                                </button>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="p-5 text-center text-muted">
+                    <i class="fas fa-inbox fa-3x mb-3"></i>
+                    <p>Không có booking nào phù hợp với bộ lọc</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Hidden Form for Status Update -->
+<form id="statusUpdateForm" asp-action="UpdateBookingStatus" method="post" style="display: none;">
+    <input type="hidden" name="bookingId" id="updateBookingId" />
+    <input type="hidden" name="newStatus" id="updateNewStatus" />
+</form>
+
+@section Scripts {
+    <script>
+        function updateStatus(bookingId, newStatus) {
+            if (confirm(`Bạn có chắc muốn cập nhật trạng thái booking #${bookingId} thành "${newStatus}"?`)) {
+                document.getElementById('updateBookingId').value = bookingId;
+                document.getElementById('updateNewStatus').value = newStatus;
+                document.getElementById('statusUpdateForm').submit();
+            }
+        }
+    </script>
+}
+
+<style>
+    .table td {
+        vertical-align: middle;
+    }
+</style>

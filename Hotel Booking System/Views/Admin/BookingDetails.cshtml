@@ -1,0 +1,219 @@
+@model BookingDetailViewModel
+
+@{
+    ViewData["Title"] = "Chi Tiết Booking";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2><i class="fas fa-file-invoice"></i> Chi Tiết Booking #@Model.BookingId</h2>
+                <a asp-action="ManageBookings" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Quay Lại
+                </a>
+            </div>
+            <hr />
+        </div>
+    </div>
+
+    @{
+        var statusClass = Model.Status switch
+        {
+            "Pending" => "warning",
+            "Confirmed" => "success",
+            "Cancelled" => "danger",
+            "Completed" => "info",
+            _ => "secondary"
+        };
+    }
+
+    <div class="row">
+        <!-- Booking Information -->
+        <div class="col-md-8">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle"></i> Thông Tin Booking</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1"><i class="fas fa-hashtag"></i> Mã Booking:</label>
+                                <p class="h5 mb-0">#@Model.BookingId</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1"><i class="fas fa-flag"></i> Trạng Thái:</label>
+                                <p class="mb-0">
+                                    <span class="badge bg-@statusClass fs-6">@Model.Status</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="text-primary mt-4"><i class="fas fa-door-open"></i> Thông Tin Phòng</h6>
+                    <hr />
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1">Số Phòng:</label>
+                                <p class="h5 mb-0">@Model.RoomNumber</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1">Loại Phòng:</label>
+                                <p class="h5 mb-0">@Model.RoomType</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="text-primary mt-4"><i class="fas fa-calendar"></i> Thời Gian</h6>
+                    <hr />
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1"><i class="fas fa-calendar-check"></i> Check-in:</label>
+                                <p class="h6 mb-0">@Model.CheckInDate.ToString("dd/MM/yyyy")</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1"><i class="fas fa-calendar-times"></i> Check-out:</label>
+                                <p class="h6 mb-0">@Model.CheckOutDate.ToString("dd/MM/yyyy")</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1"><i class="fas fa-moon"></i> Số đêm:</label>
+                                <p class="h6 mb-0">@Model.NumberOfNights đêm</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="text-primary mt-4"><i class="fas fa-calculator"></i> Thông Tin Giá</h6>
+                    <hr />
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <td>Giá mỗi đêm:</td>
+                                    <td class="text-end fw-bold">@Model.PricePerNight.ToString("N0") VNĐ</td>
+                                </tr>
+                                <tr>
+                                    <td>Số đêm:</td>
+                                    <td class="text-end fw-bold">@Model.NumberOfNights</td>
+                                </tr>
+                                <tr class="table-primary">
+                                    <td class="fw-bold">Tổng Tiền:</td>
+                                    <td class="text-end fw-bold fs-5 text-primary">@Model.TotalPrice.ToString("N0") VNĐ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Information -->
+            @if (Model.PaymentId != null)
+            {
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-credit-card"></i> Thông Tin Thanh Toán</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <p><strong>Mã thanh toán:</strong> #@Model.PaymentId</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p><strong>Phương thức:</strong> @Model.PaymentMethod</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p>
+                                    <strong>Trạng thái:</strong>
+                                    <span class="badge bg-@(Model.PaymentStatus == "Completed" ? "success" : "warning")">
+                                        @Model.PaymentStatus
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Customer Information & Actions -->
+        <div class="col-md-4">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-user"></i> Thông Tin Khách Hàng</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-user-circle fa-4x text-info"></i>
+                    </div>
+                    <p><strong>Tên:</strong> @Model.CustomerName</p>
+                    <p><strong>Email:</strong> @Model.CustomerEmail</p>
+                </div>
+            </div>
+
+            <div class="card shadow mb-4">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0"><i class="fas fa-tools"></i> Thao Tác</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.Status == "Pending")
+                    {
+                        <form asp-action="UpdateBookingStatus" method="post" class="mb-2">
+                            <input type="hidden" name="bookingId" value="@Model.BookingId" />
+                            <input type="hidden" name="newStatus" value="Confirmed" />
+                            <button type="submit" class="btn btn-success w-100 mb-2" 
+                                    onclick="return confirm('Xác nhận booking này?')">
+                                <i class="fas fa-check"></i> Xác Nhận Booking
+                            </button>
+                        </form>
+
+                        <form asp-action="UpdateBookingStatus" method="post">
+                            <input type="hidden" name="bookingId" value="@Model.BookingId" />
+                            <input type="hidden" name="newStatus" value="Cancelled" />
+                            <button type="submit" class="btn btn-danger w-100" 
+                                    onclick="return confirm('Hủy booking này?')">
+                                <i class="fas fa-times"></i> Hủy Booking
+                            </button>
+                        </form>
+                    }
+                    else if (Model.Status == "Confirmed")
+                    {
+                        <form asp-action="UpdateBookingStatus" method="post">
+                            <input type="hidden" name="bookingId" value="@Model.BookingId" />
+                            <input type="hidden" name="newStatus" value="Completed" />
+                            <button type="submit" class="btn btn-primary w-100" 
+                                    onclick="return confirm('Đánh dấu booking này là hoàn thành?')">
+                                <i class="fas fa-check-double"></i> Đánh Dấu Hoàn Thành
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary mb-0">
+                            <i class="fas fa-info-circle"></i>
+                            Booking đã ở trạng thái <strong>@Model.Status</strong>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .info-box {
+        border-left: 4px solid #0d6efd;
+    }
+</style>

@@ -1,0 +1,251 @@
+@model List<Models.RoomTypes.BaseRoom>
+
+@{
+    ViewData["Title"] = "So sánh các loại phòng";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index">Room Factory</a></li>
+                    <li class="breadcrumb-item active">So sánh phòng</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-bar-chart"></i> So sánh tất cả loại phòng</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Tiêu chí</th>
+                                    @foreach (var room in Model)
+                                    {
+                                        <th class="text-center">
+                                            <span class="badge bg-info">@room.Type</span><br>
+                                            <small>Phòng @room.RoomNumber</small>
+                                        </th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Giá/đêm</strong></td>
+                                    @foreach (var room in Model)
+                                    {
+                                        <td class="text-center">
+                                            <strong class="text-success">@room.Price.ToString("N0") VNĐ</strong>
+                                        </td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td><strong>Sức chứa</strong></td>
+                                    @foreach (var room in Model)
+                                    {
+                                        <td class="text-center">
+                                            <i class="bi bi-people-fill"></i> @room.MaxOccupancy người
+                                        </td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td><strong>Diện tích</strong></td>
+                                    @foreach (var room in Model)
+                                    {
+                                        <td class="text-center">@room.AreaInSquareMeters m²</td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td><strong>Loại giường</strong></td>
+                                    @foreach (var room in Model)
+                                    {
+                                        <td class="text-center"><small>@room.BedType</small></td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td><strong>Ban công</strong></td>
+                                    @foreach (var room in Model)
+                                    {
+                                        <td class="text-center">
+                                            @if (room.HasBalcony)
+                                            {
+                                                <i class="bi bi-check-circle-fill text-success"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="bi bi-x-circle-fill text-secondary"></i>
+                                            }
+                                        </td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td><strong>View biển</strong></td>
+                                    @foreach (var room in Model)
+                                    {
+                                        <td class="text-center">
+                                            @if (room.HasSeaView)
+                                            {
+                                                <i class="bi bi-check-circle-fill text-success"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="bi bi-x-circle-fill text-secondary"></i>
+                                            }
+                                        </td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td><strong>Số tiện nghi</strong></td>
+                                    @foreach (var room in Model)
+                                    {
+                                        <td class="text-center">
+                                            <span class="badge bg-info">@room.Amenities.Count items</span>
+                                        </td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td><strong>Tiện nghi</strong></td>
+                                    @foreach (var room in Model)
+                                    {
+                                        <td>
+                                            <ul class="list-unstyled small mb-0">
+                                                @foreach (var amenity in room.Amenities.Take(5))
+                                                {
+                                                    <li><i class="bi bi-check text-success"></i> @amenity</li>
+                                                }
+                                                @if (room.Amenities.Count > 5)
+                                                {
+                                                    <li class="text-muted"><em>+@(room.Amenities.Count - 5) more...</em></li>
+                                                }
+                                            </ul>
+                                        </td>
+                                    }
+                                </tr>
+                                <tr class="table-light">
+                                    <td><strong>Giá 3 đêm (0% discount)</strong></td>
+                                    @foreach (var room in Model)
+                                    {
+                                        <td class="text-center">
+                                            <strong class="text-primary">@room.CalculatePrice(3, 0).ToString("N0")
+                                                VNĐ</strong>
+                                        </td>
+                                    }
+                                </tr>
+                                <tr class="table-warning">
+                                    <td><strong>Giá 3 đêm (10% discount)</strong></td>
+                                    @foreach (var room in Model)
+                                    {
+                                        <td class="text-center">
+                                            <strong class="text-danger">@room.CalculatePrice(3, 10).ToString("N0")
+                                                VNĐ</strong>
+                                        </td>
+                                    }
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Price Comparison Chart -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-bar-chart-line"></i> So sánh giá theo đêm</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Phân bổ theo giá</h5>
+                </div>
+                <div class="card-body">
+                    @foreach (var room in Model)
+                    {
+                        var percentage = (room.Price / Model.Max(r => r.Price)) * 100;
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between">
+                                <span>@room.Type</span>
+                                <strong>@room.Price.ToString("N0") VNĐ</strong>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: @percentage%"
+                                    aria-valuenow="@percentage" aria-valuemin="0" aria-valuemax="100">
+                                    @percentage.ToString("F0")%
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-12">
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Quay lại
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('priceChart');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [@Html.Raw(string.Join(",", Model.Select(r => $"'{r.Type}'")))],
+                datasets: [{
+                    label: 'Giá 1 đêm (VNĐ)',
+                    data: [@string.Join(",", Model.Select(r => r.Price))],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 99, 132, 0.5)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return value.toLocaleString() + ' VNĐ';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,270 @@
+@model Models.RoomManagementViewModel
+
+@{
+    ViewData["Title"] = "Quản lý Phòng";
+}
+
+<div class="container-fluid mt-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h2><i class="bi bi-door-open-fill"></i> Quản lý Phòng</h2>
+                    <p class="mb-0">Quản lý tất cả phòng trong hệ thống khách sạn</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card border-primary">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted">Tổng số phòng</h6>
+                            <h2 class="mb-0">@Model.TotalRooms</h2>
+                        </div>
+                        <i class="bi bi-building text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted">Phòng trống</h6>
+                            <h2 class="mb-0 text-success">@Model.AvailableRooms</h2>
+                        </div>
+                        <i class="bi bi-check-circle text-success" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-danger">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted">Đang sử dụng</h6>
+                            <h2 class="mb-0 text-danger">@Model.OccupiedRooms</h2>
+                        </div>
+                        <i class="bi bi-person-fill text-danger" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted">Bảo trì</h6>
+                            <h2 class="mb-0 text-warning">@Model.MaintenanceRooms</h2>
+                        </div>
+                        <i class="bi bi-tools text-warning" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-x-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Filters & Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="bi bi-funnel"></i> Bộ lọc & Hành động</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Index" method="get" class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Tìm kiếm:</label>
+                            <input type="text" name="searchTerm" class="form-control" 
+                                   placeholder="Số phòng hoặc loại..." value="@Model.SearchTerm" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Loại phòng:</label>
+                            <select name="type" class="form-select">
+                                <option value="">Tất cả</option>
+                                <option value="Single" selected="@(Model.FilterType == "Single")">Single</option>
+                                <option value="Double" selected="@(Model.FilterType == "Double")">Double</option>
+                                <option value="Suite" selected="@(Model.FilterType == "Suite")">Suite</option>
+                                <option value="Deluxe" selected="@(Model.FilterType == "Deluxe")">Deluxe</option>
+                                <option value="Presidential" selected="@(Model.FilterType == "Presidential")">Presidential</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Trạng thái:</label>
+                            <select name="status" class="form-select">
+                                <option value="">Tất cả</option>
+                                <option value="Available" selected="@(Model.FilterStatus == "Available")">Available</option>
+                                <option value="Occupied" selected="@(Model.FilterStatus == "Occupied")">Occupied</option>
+                                <option value="Maintenance" selected="@(Model.FilterStatus == "Maintenance")">Maintenance</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Giá tối thiểu:</label>
+                            <input type="number" name="minPrice" class="form-control" 
+                                   placeholder="0" value="@Model.MinPrice" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Giá tối đa:</label>
+                            <input type="number" name="maxPrice" class="form-control" 
+                                   placeholder="10,000,000" value="@Model.MaxPrice" />
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <hr>
+                    
+                    <div class="btn-toolbar" role="toolbar">
+                        <div class="btn-group me-2">
+                            <a asp-action="Create" class="btn btn-success">
+                                <i class="bi bi-plus-circle"></i> Thêm phòng mới
+                            </a>
+                            <a asp-action="CreateFromFactory" class="btn btn-info">
+                                <i class="bi bi-gear-fill"></i> Tạo từ Factory
+                            </a>
+                            <a asp-action="BulkCreate" class="btn btn-warning">
+                                <i class="bi bi-collection"></i> Tạo hàng loạt
+                            </a>
+                        </div>
+                        <div class="btn-group">
+                            <a asp-action="Statistics" class="btn btn-outline-primary">
+                                <i class="bi bi-graph-up"></i> Thống kê
+                            </a>
+                            <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Quay lại Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rooms Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-list-ul"></i> Danh sách phòng 
+                        <span class="badge bg-secondary">@Model.Rooms.Count phòng</span>
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    @if (Model.Rooms.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Số phòng</th>
+                                        <th>Loại</th>
+                                        <th>Giá/đêm</th>
+                                        <th>Trạng thái</th>
+                                        <th class="text-center">Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var room in Model.Rooms)
+                                    {
+                                        <tr>
+                                            <td>@room.Id</td>
+                                            <td><strong>@room.RoomNumber</strong></td>
+                                            <td>
+                                                <span class="badge bg-info">@room.Type</span>
+                                            </td>
+                                            <td><strong class="text-success">@room.Price.ToString("N0") VNĐ</strong></td>
+                                            <td>
+                                                @if (room.Status == "Available")
+                                                {
+                                                    <span class="badge bg-success">@room.Status</span>
+                                                }
+                                                else if (room.Status == "Occupied")
+                                                {
+                                                    <span class="badge bg-danger">@room.Status</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning text-dark">@room.Status</span>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    <a asp-action="Details" asp-route-id="@room.Id" 
+                                                       class="btn btn-info btn-sm" title="Chi tiết">
+                                                        <i class="bi bi-eye"></i>
+                                                    </a>
+                                                    <a asp-action="Edit" asp-route-id="@room.Id" 
+                                                       class="btn btn-warning btn-sm" title="Sửa">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </a>
+                                                    <button type="button" class="btn btn-danger btn-sm" 
+                                                            onclick="deleteRoom(@room.Id, '@room.RoomNumber')" title="Xóa">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info m-3">
+                            <i class="bi bi-info-circle"></i> Không tìm thấy phòng nào.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Form (Hidden) -->
+<form id="deleteForm" method="post" style="display:none;">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script>
+        function deleteRoom(roomId, roomNumber) {
+            if (confirm(`Bạn có chắc chắn muốn xóa phòng ${roomNumber}?`)) {
+                var form = document.getElementById('deleteForm');
+                form.action = '/Room/Delete/' + roomId;
+                form.submit();
+            }
+        }
+    </script>
+}

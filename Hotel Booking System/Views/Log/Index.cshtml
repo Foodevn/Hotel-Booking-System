@@ -1,0 +1,150 @@
+@model Models.LogViewModel
+
+@{
+    ViewData["Title"] = "System Logs";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-file-earmark-text"></i> Logs hệ thống
+                    </h3>
+                </div>
+                <div class="card-body">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <!-- Toolbar -->
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <form asp-action="Search" method="get" class="row g-2">
+                                <div class="col-md-4">
+                                    <label class="form-label">Chọn ngày:</label>
+                                    <input type="date" name="date" class="form-control" value="@Model.SelectedDate" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Tìm kiếm:</label>
+                                    <input type="text" name="keyword" class="form-control" placeholder="Nhập từ khóa..." />
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">&nbsp;</label>
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="bi bi-search"></i> Tìm
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <label class="form-label">&nbsp;</label>
+                            <div class="btn-group w-100" role="group">
+                                <a asp-action="Download" asp-route-date="@Model.SelectedDate" class="btn btn-success">
+                                    <i class="bi bi-download"></i> Tải xuống
+                                </a>
+                                <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#cleanLogsModal">
+                                    <i class="bi bi-trash"></i> Xóa logs cũ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Log Info -->
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <div class="alert alert-info mb-0">
+                                <strong>Thông tin:</strong>
+                                <span class="ms-3"><i class="bi bi-calendar3"></i> Ngày: @Model.SelectedDate</span>
+                                <span class="ms-3"><i class="bi bi-file-earmark"></i> Dung lượng: @Model.FileSizeFormatted</span>
+                                <span class="ms-3"><i class="bi bi-list-ol"></i> Số dòng: @Model.TotalLines</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Available Log Files -->
+                    @if (Model.AvailableLogFiles.Any())
+                    {
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Logs có sẵn:</strong></label>
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var logFile in Model.AvailableLogFiles.Take(10))
+                                {
+                                    var displayDate = logFile.Insert(4, "-").Insert(7, "-");
+                                    var isActive = logFile == Model.SelectedDate.Replace("-", "");
+                                    <a asp-action="Index" asp-route-date="@displayDate" 
+                                       class="btn btn-sm @(isActive ? "btn-primary" : "btn-outline-secondary")">
+                                        <i class="bi bi-file-text"></i> @displayDate
+                                    </a>
+                                }
+                                @if (Model.AvailableLogFiles.Count > 10)
+                                {
+                                    <span class="badge bg-secondary align-self-center">+@(Model.AvailableLogFiles.Count - 10) files</span>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Log Content -->
+                    <div class="card">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0"><i class="bi bi-code-square"></i> Nội dung Log</h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <pre class="mb-0 p-3" style="max-height: 600px; overflow-y: auto; background-color: #1e1e1e; color: #d4d4d4; font-size: 0.85rem;">@Model.LogContent</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clean Logs Modal -->
+<div class="modal fade" id="cleanLogsModal" tabindex="-1" aria-labelledby="cleanLogsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title" id="cleanLogsModalLabel">
+                    <i class="bi bi-trash"></i> Xóa logs cũ
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-action="CleanOldLogs" method="post">
+                <div class="modal-body">
+                    <p>Xóa tất cả logs cũ hơn số ngày chỉ định:</p>
+                    <div class="form-group">
+                        <label for="daysToKeep" class="form-label">Số ngày giữ lại:</label>
+                        <input type="number" class="form-control" id="daysToKeep" name="daysToKeep" value="30" min="1" max="365" />
+                        <small class="form-text text-muted">Logs cũ hơn số ngày này sẽ bị xóa vĩnh viễn.</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-trash"></i> Xóa ngay
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto refresh every 30 seconds (optional)
+        // setTimeout(function() { location.reload(); }, 30000);
+    </script>
+}

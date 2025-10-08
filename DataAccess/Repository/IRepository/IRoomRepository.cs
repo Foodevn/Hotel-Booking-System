@@ -12,5 +12,16 @@ namespace DataAccess.Repository.IRepository
         void Update(Room obj);
         void Save();
 
+        // Advanced room management methods
+        IEnumerable<Room> GetAvailableRooms();
+        IEnumerable<Room> GetRoomsByType(string type);
+        IEnumerable<Room> GetRoomsByStatus(string status);
+        IEnumerable<Room> GetRoomsByPriceRange(decimal minPrice, decimal maxPrice);
+        Room? GetRoomByNumber(string roomNumber);
+        bool IsRoomAvailable(int roomId);
+        void UpdateRoomStatus(int roomId, string status);
+        int GetTotalRoomsCount();
+        int GetAvailableRoomsCount();
+        Dictionary<string, int> GetRoomStatistics();
     }
 }

@@ -20,14 +20,13 @@ namespace DataAccess.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-
             // Seed Users
             modelBuilder.Entity<User>().HasData(
-                new User { Id = 1, Name = "admin", Email = "admin@hotel.com", Password = "Admin@123", Role = "Admin" },
-                new User { Id = 2, Name = "john_doe", Email = "john@gmail.com", Password = "User@123", Role = "Customer" },
-                new User { Id = 3, Name = "jane_smith", Email = "jane@gmail.com", Password = "User@123", Role = "Customer" },
-                new User { Id = 4, Name = "bob_wilson", Email = "bob@gmail.com", Password = "User@123", Role = "Customer" },
-                new User { Id = 5, Name = "alice_brown", Email = "alice@gmail.com", Password = "User@123", Role = "Customer" }
+                new User { Id = 1, Name = "Administrator", Email = "admin@hotel.com", Password = "Admin@123", Role = "Admin" },
+                new User { Id = 2, Name = "John Doe", Email = "john@gmail.com", Password = "User@123", Role = "Customer" },
+                new User { Id = 3, Name = "Jane Smith", Email = "jane@gmail.com", Password = "User@123", Role = "Customer" },
+                new User { Id = 4, Name = "Bob Wilson", Email = "bob@gmail.com", Password = "User@123", Role = "Customer" },
+                new User { Id = 5, Name = "Alice Brown", Email = "alice@gmail.com", Password = "User@123", Role = "Customer" }
             );
 
             // Seed Rooms
@@ -41,24 +40,21 @@ namespace DataAccess.Data
 
             // Seed Bookings
             modelBuilder.Entity<Booking>().HasData(
-                new Booking { Id = 1, UserId = 2, RoomId = 1, CheckInDate = new DateTime(2025, 10, 11), CheckOutDate = new DateTime(2025, 11, 11), Status = "Confirmed" },
-                new Booking { Id = 2, UserId = 3, RoomId = 2, CheckInDate = new DateTime(2025, 01, 02), CheckOutDate = new DateTime(2025, 02, 02), Status = "Confirmed" },
-                new Booking { Id = 3, UserId = 4, RoomId = 3, CheckInDate = new DateTime(2025, 02, 03), CheckOutDate = new DateTime(2025, 03, 03), Status = "Completed" },
-                new Booking { Id = 4, UserId = 5, RoomId = 4, CheckInDate = new DateTime(2025, 03, 04), CheckOutDate = new DateTime(2025, 04, 04), Status = "Pending" },
-                new Booking { Id = 5, UserId = 2, RoomId = 5, CheckInDate = new DateTime(2025, 04, 05), CheckOutDate = new DateTime(2025, 05, 05), Status = "Completed" }
+                new Booking { Id = 1, UserId = 2, RoomId = 1, CheckInDate = new DateTime(2025, 10, 11), CheckOutDate = new DateTime(2025, 10, 13), Status = "Confirmed" },
+                new Booking { Id = 2, UserId = 3, RoomId = 2, CheckInDate = new DateTime(2025, 10, 15), CheckOutDate = new DateTime(2025, 10, 18), Status = "Confirmed" },
+                new Booking { Id = 3, UserId = 4, RoomId = 3, CheckInDate = new DateTime(2025, 10, 20), CheckOutDate = new DateTime(2025, 10, 25), Status = "Pending" },
+                new Booking { Id = 4, UserId = 5, RoomId = 4, CheckInDate = new DateTime(2025, 11, 01), CheckOutDate = new DateTime(2025, 11, 05), Status = "Pending" },
+                new Booking { Id = 5, UserId = 2, RoomId = 5, CheckInDate = new DateTime(2025, 11, 10), CheckOutDate = new DateTime(2025, 11, 12), Status = "Confirmed" }
             );
 
             // Seed Payments
             modelBuilder.Entity<Payment>().HasData(
                 new Payment { Id = 1, BookingId = 1, Amount = 1000000, Method = "Credit Card", PaymentStatus = "Paid" },
                 new Payment { Id = 2, BookingId = 2, Amount = 2400000, Method = "Bank Transfer", PaymentStatus = "Paid" },
-                new Payment { Id = 3, BookingId = 3, Amount = 4500000, Method = "Cash", PaymentStatus = "Paid" },
-                new Payment { Id = 4, BookingId = 4, Amount = 3600000, Method = "Credit Card", PaymentStatus = "Pending" },
+                new Payment { Id = 3, BookingId = 3, Amount = 7500000, Method = "Cash", PaymentStatus = "Pending" },
+                new Payment { Id = 4, BookingId = 4, Amount = 4800000, Method = "Credit Card", PaymentStatus = "Pending" },
                 new Payment { Id = 5, BookingId = 5, Amount = 6000000, Method = "Bank Transfer", PaymentStatus = "Paid" }
             );
-
-
-
         }
     }
 }

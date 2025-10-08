@@ -1,0 +1,427 @@
+========================================
+Timestamp: 2025-10-08 15:13:15.090
+Level: INFO
+Source: Program
+Message: Application starting...
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:15.232
+Level: INFO
+Source: Program
+Message: Database context configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:15.233
+Level: INFO
+Source: Program
+Message: Repositories registered
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:15.235
+Level: INFO
+Source: Program
+Message: Authentication and Authorization configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:15.364
+Level: INFO
+Source: Program
+Message: Application built successfully. Environment: Development
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:15.576
+Level: INFO
+Source: Program
+Message: Application started successfully and ready to handle requests
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:15.577
+Level: INFO
+Source: Program
+Message: ================================================================================
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:23.344
+Level: AUTH
+Source: Authentication
+Message: User: john_doe (ID: 2) - Action: Logout - Status: SUCCESS
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:23.344
+Level: INFO
+Source: AccountController
+Message: User john_doe logged out
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:39.817
+Level: AUTH
+Source: Authentication
+Message: User: admin@hotel.com (ID: 1) - Action: Login - Status: SUCCESS
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:39.818
+Level: INFO
+Source: AccountController
+Message: User admin (admin@hotel.com) logged in successfully as Admin
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:13:39.830
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:14:42.019
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Bookings - Viewed bookings management page
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:58:51.864
+Level: INFO
+Source: Program
+Message: Application starting...
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:58:51.988
+Level: INFO
+Source: Program
+Message: Database context configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:58:51.988
+Level: INFO
+Source: Program
+Message: Repositories registered
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:58:51.990
+Level: INFO
+Source: Program
+Message: Authentication and Authorization configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:58:52.089
+Level: INFO
+Source: Program
+Message: Application built successfully. Environment: Development
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:58:52.199
+Level: INFO
+Source: Program
+Message: Application started successfully and ready to handle requests
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:58:52.199
+Level: INFO
+Source: Program
+Message: ================================================================================
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:58:58.425
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:58:59.892
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Rooms - Viewed rooms management page
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:59:01.506
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 15:59:19.329
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Room Factory - Viewed room factory demo page
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:00:12.077
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Rooms - Viewed rooms management page
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:00:13.507
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Room Factory - Viewed room factory demo page
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:00:14.572
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:00:17.939
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Room Factory - Viewed room factory demo page
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:00:19.830
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:19.999
+Level: INFO
+Source: Program
+Message: Application starting...
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:20.126
+Level: INFO
+Source: Program
+Message: Database context configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:20.126
+Level: INFO
+Source: Program
+Message: Repositories and Services registered
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:20.128
+Level: INFO
+Source: Program
+Message: Authentication and Authorization configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:20.225
+Level: INFO
+Source: Program
+Message: Application built successfully. Environment: Development
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:20.341
+Level: INFO
+Source: Program
+Message: Application started successfully and ready to handle requests
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:20.342
+Level: INFO
+Source: Program
+Message: ================================================================================
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:23.068
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:30.723
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Rooms - Redirected to Room controller
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:31.284
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:10:31.740
+Level: INFO
+Source: RoomService
+Message: Search completed with 5 results
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:11:09.860
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Room Statistics - Viewed statistics dashboard
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:11:11.586
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:11:11.591
+Level: INFO
+Source: RoomService
+Message: Search completed with 5 results
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:11:12.814
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:11:19.188
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:49.570
+Level: INFO
+Source: Program
+Message: Application starting...
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:49.700
+Level: INFO
+Source: Program
+Message: Database context configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:49.702
+Level: INFO
+Source: Program
+Message: Repositories and Services registered
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:49.705
+Level: INFO
+Source: Program
+Message: Authentication and Authorization configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:49.823
+Level: INFO
+Source: Program
+Message: Application built successfully. Environment: Development
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:49.940
+Level: INFO
+Source: Program
+Message: Application started successfully and ready to handle requests
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:49.941
+Level: INFO
+Source: Program
+Message: ================================================================================
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:52.500
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Admin Dashboard - Viewed admin homepage
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:54.967
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: Access Manage Rooms - Redirected to Room controller
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:55.565
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:13:56.132
+Level: INFO
+Source: RoomService
+Message: Search completed with 5 results
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:14:16.414
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Room Details - Room 101
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:14:18.582
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:14:18.591
+Level: INFO
+Source: RoomService
+Message: Search completed with 5 results
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:14:21.432
+Level: USER_ACTION
+Source: UserActivity
+Message: User: admin (ID: 1) - Action: View Rooms Management - Search: , Type: , Status: 
+========================================
+
+========================================
+Timestamp: 2025-10-08 16:14:21.439
+Level: INFO
+Source: RoomService
+Message: Search completed with 5 results
+========================================
+

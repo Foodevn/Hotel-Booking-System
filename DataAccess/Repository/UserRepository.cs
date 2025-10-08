@@ -27,5 +27,15 @@ namespace DataAccess.Repository
         {
             _db.SaveChanges();
         }
+
+        public User? GetUserByEmail(string email)
+        {
+            return _db.Users.FirstOrDefault(u => u.Email == email);
+        }
+
+        public bool UserExists(string email)
+        {
+            return _db.Users.Any(u => u.Email == email);
+        }
     }
 }

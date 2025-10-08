@@ -11,6 +11,7 @@ namespace DataAccess.Repository.IRepository
     {
         void Update(User obj);
         void Save();
-
+        User? GetUserByEmail(string email);
+        bool UserExists(string email);
     }
 }

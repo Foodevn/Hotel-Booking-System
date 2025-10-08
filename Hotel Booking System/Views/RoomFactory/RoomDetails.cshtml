@@ -1,0 +1,185 @@
+@model Models.RoomTypes.BaseRoom
+
+@{
+    ViewData["Title"] = ViewBag.RoomType;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index">Room Factory</a></li>
+                    <li class="breadcrumb-item active">@ViewBag.RoomType</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-door-open"></i> @ViewBag.RoomType - Phòng @Model.RoomNumber</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Thông tin cơ bản</h5>
+                            <table class="table table-sm">
+                                <tr>
+                                    <th width="40%">Số phòng:</th>
+                                    <td><strong>@Model.RoomNumber</strong></td>
+                                </tr>
+                                <tr>
+                                    <th>Loại phòng:</th>
+                                    <td><span class="badge bg-info">@Model.Type</span></td>
+                                </tr>
+                                <tr>
+                                    <th>Giá/đêm:</th>
+                                    <td><strong class="text-success">@Model.Price.ToString("N0") VNĐ</strong></td>
+                                </tr>
+                                <tr>
+                                    <th>Sức chứa:</th>
+                                    <td><i class="bi bi-people-fill"></i> @Model.MaxOccupancy người</td>
+                                </tr>
+                                <tr>
+                                    <th>Diện tích:</th>
+                                    <td>@Model.AreaInSquareMeters m²</td>
+                                </tr>
+                                <tr>
+                                    <th>Loại giường:</th>
+                                    <td>@Model.BedType</td>
+                                </tr>
+                                <tr>
+                                    <th>Tầng:</th>
+                                    <td>@Model.Floor</td>
+                                </tr>
+                                <tr>
+                                    <th>Ban công:</th>
+                                    <td>
+                                        @if (Model.HasBalcony)
+                                        {
+                                            <span class="badge bg-success"><i class="bi bi-check-circle"></i> Có</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary"><i class="bi bi-x-circle"></i> Không</span>
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>View biển:</th>
+                                    <td>
+                                        @if (Model.HasSeaView)
+                                        {
+                                            <span class="badge bg-success"><i class="bi bi-check-circle"></i> Có</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary"><i class="bi bi-x-circle"></i> Không</span>
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Trạng thái:</th>
+                                    <td><span class="badge bg-success">@Model.Status</span></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5>Mô tả</h5>
+                            <p>@Model.Description</p>
+
+                            <h5 class="mt-3">Tiện nghi</h5>
+                            <ul class="list-unstyled">
+                                @foreach (var amenity in Model.Amenities)
+                                {
+                                    <li><i class="bi bi-check-circle-fill text-success"></i> @amenity</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-calculator"></i> Tính giá</h5>
+                </div>
+                <div class="card-body">
+                    <form id="priceCalculator">
+                        <div class="mb-3">
+                            <label class="form-label">Số đêm:</label>
+                            <input type="number" class="form-control" id="nights" value="1" min="1" max="30">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Giảm giá (%):</label>
+                            <input type="number" class="form-control" id="discount" value="0" min="0" max="100">
+                        </div>
+                        <button type="button" class="btn btn-success w-100" onclick="calculatePrice()">
+                            <i class="bi bi-calculator"></i> Tính giá
+                        </button>
+                    </form>
+                    <div id="priceResult" class="mt-3"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-code"></i> Code snippet</h5>
+                </div>
+                <div class="card-body">
+                    <pre class="bg-light p-2" style="font-size: 0.8rem;"><code>var room = RoomFactory.Instance
+    .CreateRoom(
+        RoomType.@Model.Type,
+        "@Model.RoomNumber",
+        @Model.Floor
+    );</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-12">
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Quay lại
+            </a>
+            <a asp-action="CompareRooms" class="btn btn-primary">
+                <i class="bi bi-bar-chart"></i> So sánh các loại phòng
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function calculatePrice() {
+            var basePrice = @Model.Price;
+            var nights = parseInt(document.getElementById('nights').value) || 1;
+            var discount = parseFloat(document.getElementById('discount').value) || 0;
+            
+            var subtotal = basePrice * nights;
+            var discountAmount = subtotal * (discount / 100);
+            var total = subtotal - discountAmount;
+            
+            var html = '<div class="alert alert-success">' +
+                       '<h6>Kết quả:</h6>' +
+                       '<p class="mb-1">Giá gốc: <strong>' + basePrice.toLocaleString() + ' VNĐ</strong> x ' + nights + ' đêm</p>' +
+                       '<p class="mb-1">Tạm tính: <strong>' + subtotal.toLocaleString() + ' VNĐ</strong></p>';
+            
+            if (discount > 0) {
+                html += '<p class="mb-1">Giảm giá (' + discount + '%): <strong class="text-danger">-' + discountAmount.toLocaleString() + ' VNĐ</strong></p>';
+            }
+            
+            html += '<hr><p class="mb-0">Tổng cộng: <strong class="text-success" style="font-size: 1.3rem;">' + total.toLocaleString() + ' VNĐ</strong></p>' +
+                    '</div>';
+            
+            document.getElementById('priceResult').innerHTML = html;
+        }
+    </script>
+}

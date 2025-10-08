@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Customer Dashboard";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-primary text-white mb-4">
+                <div class="card-body">
+                    <h2><i class="bi bi-house-heart"></i> Trang khách hàng</h2>
+                    <p class="mb-0">Xin chào <strong>@ViewData["Username"]</strong>, chào mừng bạn đến với hệ thống đặt
+                        phòng khách sạn!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-calendar-plus text-primary" style="font-size: 4rem;"></i>
+                    <h5 class="card-title mt-3">Đặt phòng mới</h5>
+                    <p class="card-text">Tìm kiếm và đặt phòng khách sạn yêu thích của bạn</p>
+                    <a asp-action="BookRoom" class="btn btn-primary">
+                        <i class="bi bi-calendar-plus"></i> Đặt phòng ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-list-check text-success" style="font-size: 4rem;"></i>
+                    <h5 class="card-title mt-3">Đặt phòng của tôi</h5>
+                    <p class="card-text">Xem danh sách các đặt phòng hiện tại và lịch sử</p>
+                    <a asp-action="MyBookings" class="btn btn-success">
+                        <i class="bi bi-list-check"></i> Xem đặt phòng
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-circle text-info" style="font-size: 4rem;"></i>
+                    <h5 class="card-title mt-3">Thông tin cá nhân</h5>
+                    <p class="card-text">Cập nhật thông tin tài khoản của bạn</p>
+                    <a asp-action="Profile" class="btn btn-info text-white">
+                        <i class="bi bi-person-circle"></i> Xem hồ sơ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5><i class="bi bi-star-fill"></i> Dịch vụ nổi bật</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 text-center mb-3">
+                            <i class="bi bi-wifi text-primary" style="font-size: 2.5rem;"></i>
+                            <p class="mt-2"><strong>Wifi miễn phí</strong></p>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <i class="bi bi-cup-hot text-warning" style="font-size: 2.5rem;"></i>
+                            <p class="mt-2"><strong>Bữa sáng</strong></p>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <i class="bi bi-p-circle text-info" style="font-size: 2.5rem;"></i>
+                            <p class="mt-2"><strong>Bãi đỗ xe</strong></p>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <i class="bi bi-headset text-success" style="font-size: 2.5rem;"></i>
+                            <p class="mt-2"><strong>Hỗ trợ 24/7</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,188 @@
+@{
+    ViewData["Title"] = "Room Factory Demo";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-gradient text-white mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card-body">
+                    <h2><i class="bi bi-gear-fill"></i> Room Factory - Factory Design Pattern Demo</h2>
+                    <p class="mb-0">Hệ thống tự động tạo các loại phòng khác nhau sử dụng Factory Pattern</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Factory Pattern Explanation -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Factory Design Pattern là gì?</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Factory Pattern</strong> là một Creational Design Pattern cho phép tạo đối tượng mà không cần chỉ định chính xác class của đối tượng đó.</p>
+                    <ul>
+                        <li><strong>Encapsulation:</strong> Ẩn logic tạo đối tượng phức tạp</li>
+                        <li><strong>Loose Coupling:</strong> Client code không phụ thuộc vào concrete classes</li>
+                        <li><strong>Extensibility:</strong> Dễ dàng thêm loại phòng mới</li>
+                        <li><strong>Single Responsibility:</strong> Factory chịu trách nhiệm tạo đối tượng</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-box"></i> Tạo phòng đơn lẻ</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a asp-action="CreateSingle" class="list-group-item list-group-item-action">
+                            <i class="bi bi-1-circle"></i> Single Room (500k/đêm)
+                        </a>
+                        <a asp-action="CreateDouble" class="list-group-item list-group-item-action">
+                            <i class="bi bi-2-circle"></i> Double Room (800k/đêm)
+                        </a>
+                        <a asp-action="CreateSuite" class="list-group-item list-group-item-action">
+                            <i class="bi bi-3-circle"></i> Suite Room (1.5M/đêm)
+                        </a>
+                        <a asp-action="CreateDeluxe" class="list-group-item list-group-item-action">
+                            <i class="bi bi-4-circle"></i> Deluxe Room (1.2M/đêm)
+                        </a>
+                        <a asp-action="CreatePresidential" class="list-group-item list-group-item-action">
+                            <i class="bi bi-star-fill"></i> Presidential (3M/đêm)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-building"></i> Tạo hàng loạt</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a asp-action="CreateFloor" asp-route-floorNumber="1" class="list-group-item list-group-item-action">
+                            <i class="bi bi-layout-three-columns"></i> Tạo 1 tầng (mix rooms)
+                        </a>
+                        <a asp-action="CreateFloor" asp-route-floorNumber="5" class="list-group-item list-group-item-action">
+                            <i class="bi bi-layout-three-columns"></i> Tạo tầng 5
+                        </a>
+                        <a asp-action="CreateHotel" asp-route-floors="5" class="list-group-item list-group-item-action">
+                            <i class="bi bi-buildings"></i> Tạo khách sạn 5 tầng
+                        </a>
+                        <a asp-action="CreateHotel" asp-route-floors="10" class="list-group-item list-group-item-action">
+                            <i class="bi bi-buildings-fill"></i> Tạo khách sạn 10 tầng
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="bi bi-calculator"></i> Công cụ</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a asp-action="CompareRooms" class="list-group-item list-group-item-action">
+                            <i class="bi bi-bar-chart"></i> So sánh tất cả loại phòng
+                        </a>
+                        <a asp-action="PriceCalculator" class="list-group-item list-group-item-action">
+                            <i class="bi bi-calculator"></i> Tính giá phòng
+                        </a>
+                        <a asp-action="RoomTypeInfo" class="list-group-item list-group-item-action">
+                            <i class="bi bi-info-circle"></i> Thông tin loại phòng
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Code Example -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-code-slash"></i> Ví dụ sử dụng RoomFactory</h5>
+                </div>
+                <div class="card-body">
+                    <pre class="bg-light p-3 rounded"><code class="language-csharp">// Tạo một phòng đơn
+var singleRoom = RoomFactory.Instance.CreateRoom(RoomType.Single, "101", 1);
+
+// Tạo một phòng từ string
+var doubleRoom = RoomFactory.Instance.CreateRoom("Double", "201", 2);
+
+// Tạo nhiều phòng cùng loại
+var suiteRooms = RoomFactory.Instance.CreateRooms(RoomType.Suite, 5, 3);
+
+// Tạo một tầng với phân bổ phòng custom
+var distribution = new Dictionary&lt;RoomType, int&gt;
+{
+    { RoomType.Single, 3 },
+    { RoomType.Double, 4 },
+    { RoomType.Suite, 2 }
+};
+var floorRooms = RoomFactory.Instance.CreateFloor(3, distribution);
+
+// Tạo toàn bộ khách sạn
+var hotelRooms = RoomFactory.Instance.CreateHotel(10);
+
+// Tính giá với discount
+decimal price = singleRoom.CalculatePrice(numberOfNights: 3, discountPercent: 10);
+
+// Convert sang Room entity để lưu database
+Room roomEntity = RoomFactory.Instance.ConvertToEntity(singleRoom);</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-check-circle"></i> Ưu điểm</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check text-success"></i> Code dễ maintain và mở rộng</li>
+                        <li><i class="bi bi-check text-success"></i> Tách biệt logic tạo đối tượng</li>
+                        <li><i class="bi bi-check text-success"></i> Dễ dàng thêm loại phòng mới</li>
+                        <li><i class="bi bi-check text-success"></i> Tái sử dụng code hiệu quả</li>
+                        <li><i class="bi bi-check text-success"></i> Single Responsibility Principle</li>
+                        <li><i class="bi bi-check text-success"></i> Open/Closed Principle</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-star"></i> Tính năng</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-star-fill text-warning"></i> 5 loại phòng khác nhau</li>
+                        <li><i class="bi bi-star-fill text-warning"></i> Tự động init amenities</li>
+                        <li><i class="bi bi-star-fill text-warning"></i> Tính giá với discount</li>
+                        <li><i class="bi bi-star-fill text-warning"></i> Tạo phòng hàng loạt</li>
+                        <li><i class="bi bi-star-fill text-warning"></i> Logging tự động</li>
+                        <li><i class="bi bi-star-fill text-warning"></i> Thread-safe Singleton</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

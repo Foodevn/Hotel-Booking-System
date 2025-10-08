@@ -1,0 +1,151 @@
+@model BookingViewModel
+
+@{
+    ViewData["Title"] = "Đặt Phòng";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2><i class="fas fa-bed"></i> Đặt Phòng</h2>
+            <hr />
+        </div>
+    </div>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <i class="fas fa-info-circle"></i> @ViewBag.Message
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle"></i>
+            <ul class="mb-0">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Form tìm kiếm phòng -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-search"></i> Tìm Phòng Trống</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="SearchRooms" method="post">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="form-group mb-3">
+                            <label asp-for="CheckInDate" class="form-label">
+                                <i class="fas fa-calendar-check"></i> Ngày nhận phòng
+                            </label>
+                            <input asp-for="CheckInDate" class="form-control" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="CheckInDate" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group mb-3">
+                            <label asp-for="CheckOutDate" class="form-label">
+                                <i class="fas fa-calendar-times"></i> Ngày trả phòng
+                            </label>
+                            <input asp-for="CheckOutDate" class="form-control" type="date" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="CheckOutDate" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <div class="form-group mb-3 w-100">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search"></i> Tìm kiếm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Danh sách phòng trống -->
+    @if (Model.AvailableRooms != null && Model.AvailableRooms.Any())
+    {
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-list"></i> Phòng Có Sẵn (@Model.AvailableRooms.Count() phòng)</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @foreach (var room in Model.AvailableRooms)
+                    {
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card h-100 border-0 shadow-sm room-card">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-door-open text-primary"></i> Phòng @room.RoomNumber
+                                    </h5>
+                                    <hr />
+                                    <p class="card-text">
+                                        <strong><i class="fas fa-tag"></i> Loại phòng:</strong> @room.Type<br />
+                                        <strong><i class="fas fa-money-bill-wave"></i> Giá:</strong> <span class="text-success fw-bold">@room.Price.ToString("N0") VNĐ</span>/đêm<br />
+                                        <strong><i class="fas fa-check-circle text-success"></i> Trạng thái:</strong> @room.Status
+                                    </p>
+                                    @{
+                                        var nights = (Model.CheckOutDate - Model.CheckInDate).Days;
+                                        var total = room.Price * nights;
+                                    }
+                                    <div class="alert alert-info mb-2">
+                                        <small>
+                                            <strong>Tổng tiền (@nights đêm):</strong><br />
+                                            <span class="fs-5 fw-bold">@total.ToString("N0") VNĐ</span>
+                                        </small>
+                                    </div>
+                                    <a asp-action="ConfirmBooking" 
+                                       asp-route-roomId="@room.Id"
+                                       asp-route-checkIn="@Model.CheckInDate.ToString("yyyy-MM-dd")"
+                                       asp-route-checkOut="@Model.CheckOutDate.ToString("yyyy-MM-dd")"
+                                       class="btn btn-primary w-100">
+                                        <i class="fas fa-calendar-check"></i> Đặt Phòng
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Set minimum date for checkout based on checkin
+        document.querySelector('input[name="CheckInDate"]').addEventListener('change', function() {
+            var checkInDate = new Date(this.value);
+            var checkOutDate = new Date(checkInDate);
+            checkOutDate.setDate(checkOutDate.getDate() + 1);
+            
+            var checkOutInput = document.querySelector('input[name="CheckOutDate"]');
+            checkOutInput.min = checkOutDate.toISOString().split('T')[0];
+            
+            if (new Date(checkOutInput.value) <= checkInDate) {
+                checkOutInput.value = checkOutDate.toISOString().split('T')[0];
+            }
+        });
+    </script>
+}
+
+<style>
+    .room-card {
+        transition: transform 0.2s;
+    }
+    .room-card:hover {
+        transform: translateY(-5px);
+    }
+</style>

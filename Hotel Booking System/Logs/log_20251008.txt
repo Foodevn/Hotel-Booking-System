@@ -607,3 +607,185 @@ Source: UserActivity
 Message: User: admin (ID: 1) - Action: Access Manage Bookings - Viewed bookings management page
 ========================================
 
+========================================
+Timestamp: 2025-10-08 18:34:02.910
+Level: INFO
+Source: Program
+Message: Application starting...
+========================================
+
+========================================
+Timestamp: 2025-10-08 18:34:02.941
+Level: INFO
+Source: Program
+Message: Database context configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 18:34:02.942
+Level: INFO
+Source: Program
+Message: Repositories and Services registered
+========================================
+
+========================================
+Timestamp: 2025-10-08 18:34:02.944
+Level: INFO
+Source: Program
+Message: Authentication and Authorization configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 18:34:03.015
+Level: INFO
+Source: Program
+Message: Application built successfully. Environment: Development
+========================================
+
+========================================
+Timestamp: 2025-10-08 18:34:03.086
+Level: INFO
+Source: Program
+Message: Application started successfully and ready to handle requests
+========================================
+
+========================================
+Timestamp: 2025-10-08 18:34:03.087
+Level: INFO
+Source: Program
+Message: ================================================================================
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:20.729
+Level: INFO
+Source: Program
+Message: Application starting...
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:20.757
+Level: INFO
+Source: Program
+Message: Database context configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:20.758
+Level: INFO
+Source: Program
+Message: Repositories and Services registered
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:20.760
+Level: INFO
+Source: Program
+Message: Authentication and Authorization configured
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:20.819
+Level: INFO
+Source: Program
+Message: Application built successfully. Environment: Development
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:20.872
+Level: INFO
+Source: Program
+Message: Application started successfully and ready to handle requests
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:20.873
+Level: INFO
+Source: Program
+Message: ================================================================================
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:29.936
+Level: INFO
+Source: BookingService
+Message: Searching available rooms from 2025-10-09 to 2025-10-10
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:31.236
+Level: INFO
+Source: BookingService
+Message: Found 5 available rooms
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:41.684
+Level: INFO
+Source: BookingService
+Message: Booking created successfully - ID: 6, Room: 1, User: 2
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:46.732
+Level: INFO
+Source: BookingService
+Message: Fetching bookings for user: 2
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:54.157
+Level: INFO
+Source: BookingService
+Message: Booking cancelled successfully - ID: 1
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:54.164
+Level: INFO
+Source: BookingService
+Message: Fetching bookings for user: 2
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:03:59.028
+Level: INFO
+Source: BookingService
+Message: Fetching bookings for user: 2
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:04:00.055
+Level: INFO
+Source: BookingService
+Message: Fetching bookings for user: 2
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:04:12.033
+Level: INFO
+Source: BookingService
+Message: Fetching bookings for user: 2
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:04:13.574
+Level: INFO
+Source: BookingService
+Message: Fetching bookings for user: 2
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:04:14.896
+Level: INFO
+Source: BookingService
+Message: Fetching bookings for user: 2
+========================================
+
+========================================
+Timestamp: 2025-10-08 19:04:31.602
+Level: INFO
+Source: BookingService
+Message: Fetching bookings for user: 2
+========================================
+

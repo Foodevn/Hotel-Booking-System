@@ -27,6 +27,7 @@ builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
 
 // Register Services (Service Layer Pattern)
 builder.Services.AddScoped<IRoomService, RoomService>();
+builder.Services.AddScoped<IBookingService, BookingService>();
 
 Logger.Instance.LogInfo("Repositories and Services registered", "Program");
 

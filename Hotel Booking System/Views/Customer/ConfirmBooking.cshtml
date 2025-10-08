@@ -1,0 +1,114 @@
+@model BookingViewModel
+
+@{
+    ViewData["Title"] = "Xác Nhận Đặt Phòng";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-check-circle"></i> Xác Nhận Đặt Phòng</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5 class="text-primary"><i class="fas fa-info-circle"></i> Thông Tin Phòng</h5>
+                            <hr />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1"><i class="fas fa-door-open"></i> Số Phòng:</label>
+                                <p class="h5 mb-0">@Model.RoomNumber</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1"><i class="fas fa-tag"></i> Loại Phòng:</label>
+                                <p class="h5 mb-0">@Model.RoomType</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1"><i class="fas fa-calendar-check"></i> Ngày Nhận
+                                    Phòng:</label>
+                                <p class="h5 mb-0">@Model.CheckInDate.ToString("dd/MM/yyyy")</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box p-3 bg-light rounded">
+                                <label class="text-muted mb-1"><i class="fas fa-calendar-times"></i> Ngày Trả
+                                    Phòng:</label>
+                                <p class="h5 mb-0">@Model.CheckOutDate.ToString("dd/MM/yyyy")</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5 class="text-primary"><i class="fas fa-calculator"></i> Chi Tiết Giá</h5>
+                            <hr />
+                        </div>
+                    </div>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <td><i class="fas fa-moon"></i> Giá mỗi đêm:</td>
+                                    <td class="text-end fw-bold">@Model.PricePerNight?.ToString("N0") VNĐ</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-calendar"></i> Số đêm:</td>
+                                    <td class="text-end fw-bold">@Model.NumberOfNights đêm</td>
+                                </tr>
+                                <tr class="table-primary">
+                                    <td class="fw-bold"><i class="fas fa-money-bill-wave"></i> Tổng Tiền:</td>
+                                    <td class="text-end fw-bold fs-5 text-primary">@Model.TotalPrice?.ToString("N0") VNĐ
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <form asp-action="ConfirmBooking" method="post">
+                        <input type="hidden" asp-for="RoomId" />
+                        <input type="hidden" asp-for="CheckInDate" />
+                        <input type="hidden" asp-for="CheckOutDate" />
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check"></i> Xác Nhận Đặt Phòng
+                            </button>
+                            <a asp-action="BookRoom" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-arrow-left"></i> Quay Lại
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-4" role="alert">
+                <h6 class="alert-heading"><i class="fas fa-info-circle"></i> Lưu Ý:</h6>
+                <ul class="mb-0">
+                    <li>Vui lòng kiểm tra kỹ thông tin trước khi xác nhận</li>
+                    <li>Sau khi xác nhận, bạn sẽ được chuyển đến trang thanh toán</li>
+                    <li>Phòng sẽ được giữ trong 30 phút để bạn hoàn tất thanh toán</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .info-box {
+        border-left: 4px solid #0d6efd;
+    }
+</style>

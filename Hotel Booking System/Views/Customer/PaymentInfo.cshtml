@@ -1,0 +1,114 @@
+@model BookingDetailViewModel
+
+@{
+    ViewData["Title"] = "Thông Tin Thanh Toán";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="fas fa-credit-card"></i> Thông Tin Thanh Toán</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success mb-4" role="alert">
+                        <h5 class="alert-heading"><i class="fas fa-check-circle"></i> Đặt phòng thành công!</h5>
+                        <p class="mb-0">Mã đặt phòng của bạn: <strong>#@Model.BookingId</strong></p>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5 class="text-primary"><i class="fas fa-info-circle"></i> Chi Tiết Đặt Phòng</h5>
+                            <hr />
+                        </div>
+                    </div>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <td><i class="fas fa-door-open"></i> <strong>Số phòng:</strong></td>
+                                    <td>@Model.RoomNumber</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-tag"></i> <strong>Loại phòng:</strong></td>
+                                    <td>@Model.RoomType</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-calendar-check"></i> <strong>Ngày nhận:</strong></td>
+                                    <td>@Model.CheckInDate.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-calendar-times"></i> <strong>Ngày trả:</strong></td>
+                                    <td>@Model.CheckOutDate.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-moon"></i> <strong>Số đêm:</strong></td>
+                                    <td>@Model.NumberOfNights đêm</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-money-bill-wave"></i> <strong>Giá mỗi đêm:</strong></td>
+                                    <td>@Model.PricePerNight.ToString("N0") VNĐ</td>
+                                </tr>
+                                <tr class="table-success">
+                                    <td class="fw-bold fs-5"><i class="fas fa-calculator"></i> <strong>Tổng
+                                            tiền:</strong></td>
+                                    <td class="fw-bold fs-5 text-success">@Model.TotalPrice.ToString("N0") VNĐ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5 class="text-primary"><i class="fas fa-wallet"></i> Phương Thức Thanh Toán</h5>
+                            <hr />
+                        </div>
+                    </div>
+
+                    <div class="payment-methods mb-4">
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-info-circle"></i> Hướng dẫn thanh toán:</h6>
+                            <p class="mb-2"><strong>1. Thanh toán trực tiếp tại quầy lễ tân:</strong></p>
+                            <ul>
+                                <li>Vui lòng đến quầy lễ tân để thanh toán trước khi nhận phòng</li>
+                                <li>Chấp nhận tiền mặt và thẻ</li>
+                            </ul>
+
+                            <p class="mb-2"><strong>2. Chuyển khoản ngân hàng:</strong></p>
+                            <ul>
+                                <li>Ngân hàng: Vietcombank</li>
+                                <li>Số tài khoản: 0123456789</li>
+                                <li>Chủ tài khoản: HOTEL BOOKING SYSTEM</li>
+                                <li>Nội dung: BOOKING @Model.BookingId</li>
+                            </ul>
+
+                            <p class="mb-0 text-danger"><strong>Lưu ý:</strong> Vui lòng hoàn tất thanh toán trong vòng
+                                24 giờ để giữ phòng.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a asp-action="MyBookings" class="btn btn-primary btn-lg">
+                            <i class="fas fa-list"></i> Xem Danh Sách Đặt Phòng
+                        </a>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-home"></i> Về Trang Chủ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .payment-methods ul {
+        margin-bottom: 1rem;
+    }
+
+    .payment-methods li {
+        margin-bottom: 0.5rem;
+    }
+</style>

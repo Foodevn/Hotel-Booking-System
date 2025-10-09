@@ -97,9 +97,36 @@ namespace Models
         public int ConfirmedBookings { get; set; }
         public int TotalUsers { get; set; }
 
-        public IEnumerable<BookingDetailViewModel>? RecentBookings { get; set; }
+        // Tính tỷ lệ lấp đầy phòng
+        public decimal OccupancyRate => TotalRooms > 0 ? ((decimal)OccupiedRooms / TotalRooms) * 100 : 0;
 
-        // Calculated properties
-        public decimal OccupancyRate => TotalRooms > 0 ? (decimal)OccupiedRooms / TotalRooms * 100 : 0;
+        public IEnumerable<BookingDetailViewModel>? RecentBookings { get; set; }
+    }
+
+    /// <summary>
+    /// ViewModel cho quản lý users
+    /// </summary>
+    public class UserManagementViewModel
+    {
+        public IEnumerable<UserDetailViewModel>? Users { get; set; }
+        public string? SearchTerm { get; set; }
+        public string? RoleFilter { get; set; }
+
+        public int TotalUsers => Users?.Count() ?? 0;
+        public int AdminCount => Users?.Count(u => u.Role == "Admin") ?? 0;
+        public int CustomerCount => Users?.Count(u => u.Role == "Customer") ?? 0;
+    }
+
+    /// <summary>
+    /// ViewModel cho chi tiết user
+    /// </summary>
+    public class UserDetailViewModel
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Role { get; set; } = string.Empty;
+        public int BookingCount { get; set; }
+        public DateTime? LastBookingDate { get; set; }
     }
 }

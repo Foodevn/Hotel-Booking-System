@@ -188,10 +188,193 @@ namespace Hotel_Booking_System.Controllers
             return View(model);
         }
 
-        public IActionResult ManageUsers()
+        // GET: Quản lý users
+        public IActionResult ManageUsers(string? roleFilter, string? searchTerm)
         {
             Logger.Instance.LogUserAction(GetUserId(), GetUserName(), "Access Manage Users", "Viewed users management page");
-            return View();
+
+            var users = _userRepository.GetAll();
+
+            // Filter by role
+            if (!string.IsNullOrEmpty(roleFilter))
+            {
+                users = users.Where(u => u.Role == roleFilter);
+            }
+
+            // Map to ViewModel
+            var model = new UserManagementViewModel
+            {
+                Users = users.Select(u =>
+                {
+                    var userBookings = _bookingService.GetAllBookings().Where(b => b.UserId == u.Id).ToList();
+                    return new UserDetailViewModel
+                    {
+                        Id = u.Id,
+                        Name = u.Name,
+                        Email = u.Email,
+                        Role = u.Role,
+                        BookingCount = userBookings.Count,
+                        LastBookingDate = userBookings.Any() ? userBookings.Max(b => b.CheckInDate) : (DateTime?)null
+                    };
+                }).ToList(),
+                RoleFilter = roleFilter,
+                SearchTerm = searchTerm
+            };
+
+            // Search by name or email
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                model.Users = model.Users.Where(u =>
+                    u.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    u.Email.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            return View(model);
+        }
+
+        // GET: Chi tiết user
+        public IActionResult UserDetails(int id)
+        {
+            var user = _userRepository.Get(u => u.Id == id);
+            if (user == null)
+            {
+                TempData["Error"] = "Không tìm thấy user!";
+                return RedirectToAction("ManageUsers");
+            }
+
+            var userBookings = _bookingService.GetAllBookings().Where(b => b.UserId == id).ToList();
+
+            var model = new UserDetailViewModel
+            {
+                Id = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                Role = user.Role,
+                BookingCount = userBookings.Count,
+                LastBookingDate = userBookings.Any() ? userBookings.Max(b => b.CheckInDate) : (DateTime?)null
+            };
+
+            // Lấy danh sách bookings của user
+            var bookingDetails = userBookings.Select(b =>
+            {
+                var room = _roomService.GetRoomById(b.RoomId);
+                return new BookingDetailViewModel
+                {
+                    BookingId = b.Id,
+                    RoomNumber = room?.RoomNumber,
+                    RoomType = room?.Type,
+                    CheckInDate = b.CheckInDate,
+                    CheckOutDate = b.CheckOutDate,
+                    Status = b.Status
+                };
+            }).ToList();
+
+            ViewBag.Bookings = bookingDetails;
+            Logger.Instance.LogUserAction(GetUserId(), GetUserName(), "View User Details", $"User ID: {id}");
+
+            return View(model);
+        }
+
+        // GET: Chỉnh sửa user
+        public IActionResult EditUser(int id)
+        {
+            var user = _userRepository.Get(u => u.Id == id);
+            if (user == null)
+            {
+                TempData["Error"] = "Không tìm thấy user!";
+                return RedirectToAction("ManageUsers");
+            }
+
+            var model = new UserDetailViewModel
+            {
+                Id = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                Role = user.Role
+            };
+
+            return View(model);
+        }
+
+        // POST: Cập nhật user
+        [HttpPost]
+        public IActionResult EditUser(UserDetailViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var user = _userRepository.Get(u => u.Id == model.Id);
+            if (user == null)
+            {
+                TempData["Error"] = "Không tìm thấy user!";
+                return RedirectToAction("ManageUsers");
+            }
+
+            user.Name = model.Name;
+            user.Email = model.Email;
+            user.Role = model.Role;
+
+            _userRepository.Update(user);
+            _userRepository.Save();
+
+            Logger.Instance.LogUserAction(GetUserId(), GetUserName(), "Edit User", $"Updated User ID: {model.Id}");
+            TempData["Success"] = "Cập nhật thông tin user thành công!";
+
+            return RedirectToAction("UserDetails", new { id = model.Id });
+        }
+
+        // POST: Thay đổi vai trò user
+        [HttpPost]
+        public IActionResult ChangeUserRole(int userId, string newRole)
+        {
+            var user = _userRepository.Get(u => u.Id == userId);
+            if (user == null)
+            {
+                TempData["Error"] = "Không tìm thấy user!";
+                return RedirectToAction("ManageUsers");
+            }
+
+            var oldRole = user.Role;
+            user.Role = newRole;
+            _userRepository.Update(user);
+            _userRepository.Save();
+
+            Logger.Instance.LogUserAction(GetUserId(), GetUserName(), "Change User Role",
+                $"User ID: {userId}, Old Role: {oldRole}, New Role: {newRole}");
+            TempData["Success"] = $"Đã thay đổi vai trò user từ {oldRole} thành {newRole}!";
+
+            return RedirectToAction("UserDetails", new { id = userId });
+        }
+
+        // POST: Xóa user
+        [HttpPost]
+        public IActionResult DeleteUser(int id)
+        {
+            var user = _userRepository.Get(u => u.Id == id);
+            if (user == null)
+            {
+                TempData["Error"] = "Không tìm thấy user!";
+                return RedirectToAction("ManageUsers");
+            }
+
+            // Kiểm tra không cho xóa chính mình
+            var currentUserId = int.Parse(GetUserId());
+            if (id == currentUserId)
+            {
+                TempData["Error"] = "Bạn không thể xóa tài khoản của chính mình!";
+                return RedirectToAction("ManageUsers");
+            }
+
+            _userRepository.Remove(user);
+            _userRepository.Save();
+
+            Logger.Instance.LogUserAction(GetUserId(), GetUserName(), "Delete User", $"Deleted User ID: {id}, Name: {user.Name}");
+            TempData["Success"] = $"Đã xóa user {user.Name} thành công!";
+
+            return RedirectToAction("ManageUsers");
         }
 
         public IActionResult ManagePayments()

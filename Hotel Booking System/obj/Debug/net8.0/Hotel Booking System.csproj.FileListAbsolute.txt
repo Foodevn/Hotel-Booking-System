@@ -288,4 +288,3 @@ C:\Users\Administrator\source\repos\Hotel Booking System\Hotel Booking System\bi
 C:\Users\Administrator\source\repos\Hotel Booking System\Hotel Booking System\bin\Debug\net8.0\Models.pdb
 C:\Users\Administrator\source\repos\Hotel Booking System\Hotel Booking System\obj\Debug\net8.0\Hotel Booking System.csproj.AssemblyReference.cache
 C:\Users\Administrator\source\repos\Hotel Booking System\Hotel Booking System\obj\Debug\net8.0\Hotel Bo.FE1B829D.Up2Date
-C:\Users\Administrator\source\repos\Hotel Booking System\Hotel Booking System\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

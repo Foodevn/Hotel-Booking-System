@@ -131,6 +131,53 @@ namespace Models
     }
 
     /// <summary>
+    /// ViewModel cho Profile của Customer
+    /// </summary>
+    public class ProfileViewModel
+    {
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "Vui lòng nhập tên")]
+        [Display(Name = "Tên")]
+        public string Name { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Vui lòng nhập email")]
+        [EmailAddress(ErrorMessage = "Email không hợp lệ")]
+        [Display(Name = "Email")]
+        public string Email { get; set; } = string.Empty;
+
+        public string Role { get; set; } = string.Empty;
+        public int TotalBookings { get; set; }
+        public DateTime? LastBookingDate { get; set; }
+        public int PendingBookings { get; set; }
+        public int ConfirmedBookings { get; set; }
+        public int CompletedBookings { get; set; }
+    }
+
+    /// <summary>
+    /// ViewModel cho đổi mật khẩu
+    /// </summary>
+    public class ChangePasswordViewModel
+    {
+        [Required(ErrorMessage = "Vui lòng nhập mật khẩu hiện tại")]
+        [DataType(DataType.Password)]
+        [Display(Name = "Mật khẩu hiện tại")]
+        public string CurrentPassword { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Vui lòng nhập mật khẩu mới")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "Mật khẩu phải có ít nhất 6 ký tự")]
+        [DataType(DataType.Password)]
+        [Display(Name = "Mật khẩu mới")]
+        public string NewPassword { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Vui lòng xác nhận mật khẩu mới")]
+        [DataType(DataType.Password)]
+        [Display(Name = "Xác nhận mật khẩu mới")]
+        [Compare("NewPassword", ErrorMessage = "Mật khẩu xác nhận không khớp")]
+        public string ConfirmPassword { get; set; } = string.Empty;
+    }
+
+    /// <summary>
     /// ViewModel cho quản lý payments
     /// </summary>
     public class PaymentManagementViewModel

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Hotel_Booking_System.Services;
 using Models;
 using System.Security.Claims;
+using DataAccess.Repository.IRepository;
 
 namespace Hotel_Booking_System.Controllers
 {
@@ -11,11 +12,13 @@ namespace Hotel_Booking_System.Controllers
     {
         private readonly IBookingService _bookingService;
         private readonly IRoomService _roomService;
+        private readonly IUserRepository _userRepository;
 
-        public CustomerController(IBookingService bookingService, IRoomService roomService)
+        public CustomerController(IBookingService bookingService, IRoomService roomService, IUserRepository userRepository)
         {
             _bookingService = bookingService;
             _roomService = roomService;
+            _userRepository = userRepository;
         }
 
         private int GetCurrentUserId()
@@ -209,9 +212,109 @@ namespace Hotel_Booking_System.Controllers
             return RedirectToAction("MyBookings");
         }
 
+        // GET: Profile
         public IActionResult Profile()
         {
-            return View();
+            var userId = GetCurrentUserId();
+            var user = _userRepository.Get(u => u.Id == userId);
+
+            if (user == null)
+            {
+                TempData["Error"] = "Không tìm thấy thông tin người dùng!";
+                return RedirectToAction("Index");
+            }
+
+            var bookings = _bookingService.GetCustomerBookings(userId);
+
+            var model = new ProfileViewModel
+            {
+                Id = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                Role = user.Role,
+                TotalBookings = bookings.Count(),
+                LastBookingDate = bookings.Any() ? bookings.Max(b => b.CheckInDate) : (DateTime?)null,
+                PendingBookings = bookings.Count(b => b.Status == "Pending"),
+                ConfirmedBookings = bookings.Count(b => b.Status == "Confirmed"),
+                CompletedBookings = bookings.Count(b => b.Status == "Completed")
+            };
+
+            return View(model);
+        }
+
+        // POST: Update Profile
+        [HttpPost]
+        public IActionResult UpdateProfile(ProfileViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View("Profile", model);
+            }
+
+            var userId = GetCurrentUserId();
+            var user = _userRepository.Get(u => u.Id == userId);
+
+            if (user == null)
+            {
+                TempData["Error"] = "Không tìm thấy người dùng!";
+                return RedirectToAction("Profile");
+            }
+
+            // Kiểm tra email đã tồn tại chưa (ngoại trừ email của chính user)
+            var existingUser = _userRepository.GetUserByEmail(model.Email);
+            if (existingUser != null && existingUser.Id != userId)
+            {
+                TempData["Error"] = "Email đã được sử dụng bởi người dùng khác!";
+                return RedirectToAction("Profile");
+            }
+
+            user.Name = model.Name;
+            user.Email = model.Email;
+
+            _userRepository.Update(user);
+            _userRepository.Save();
+
+            Logger.Instance.LogUserAction(userId.ToString(), user.Name, "Update Profile", "Updated user profile information");
+            TempData["Success"] = "Cập nhật thông tin thành công!";
+
+            return RedirectToAction("Profile");
+        }
+
+        // POST: Change Password
+        [HttpPost]
+        public IActionResult ChangePassword(ChangePasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                TempData["Error"] = "Vui lòng điền đầy đủ thông tin!";
+                return RedirectToAction("Profile");
+            }
+
+            var userId = GetCurrentUserId();
+            var user = _userRepository.Get(u => u.Id == userId);
+
+            if (user == null)
+            {
+                TempData["Error"] = "Không tìm thấy người dùng!";
+                return RedirectToAction("Profile");
+            }
+
+            // Kiểm tra mật khẩu hiện tại
+            if (user.Password != model.CurrentPassword)
+            {
+                TempData["Error"] = "Mật khẩu hiện tại không đúng!";
+                return RedirectToAction("Profile");
+            }
+
+            // Cập nhật mật khẩu mới
+            user.Password = model.NewPassword;
+            _userRepository.Update(user);
+            _userRepository.Save();
+
+            Logger.Instance.LogUserAction(userId.ToString(), user.Name, "Change Password", "Changed password successfully");
+            TempData["Success"] = "Đổi mật khẩu thành công!";
+
+            return RedirectToAction("Profile");
         }
     }
 }

@@ -129,4 +129,45 @@ namespace Models
         public int BookingCount { get; set; }
         public DateTime? LastBookingDate { get; set; }
     }
+
+    /// <summary>
+    /// ViewModel cho quản lý payments
+    /// </summary>
+    public class PaymentManagementViewModel
+    {
+        public IEnumerable<PaymentDetailViewModel>? Payments { get; set; }
+        public string? StatusFilter { get; set; }
+        public string? MethodFilter { get; set; }
+        public DateTime? FromDate { get; set; }
+        public DateTime? ToDate { get; set; }
+
+        // Statistics
+        public int TotalPayments => Payments?.Count() ?? 0;
+        public int PendingPayments => Payments?.Count(p => p.Status == "Pending") ?? 0;
+        public int CompletedPayments => Payments?.Count(p => p.Status == "Completed" || p.Status == "Paid") ?? 0;
+        public int FailedPayments => Payments?.Count(p => p.Status == "Failed") ?? 0;
+        public decimal TotalRevenue => Payments?.Where(p => p.Status == "Completed" || p.Status == "Paid").Sum(p => p.Amount) ?? 0;
+    }
+
+    /// <summary>
+    /// ViewModel cho chi tiết payment
+    /// </summary>
+    public class PaymentDetailViewModel
+    {
+        public int PaymentId { get; set; }
+        public int BookingId { get; set; }
+        public decimal Amount { get; set; }
+        public string Method { get; set; } = string.Empty;
+        public string Status { get; set; } = string.Empty;
+        public DateTime PaymentDate { get; set; }
+
+        // Booking info
+        public string? RoomNumber { get; set; }
+        public DateTime CheckInDate { get; set; }
+        public DateTime CheckOutDate { get; set; }
+
+        // Customer info
+        public string? CustomerName { get; set; }
+        public string? CustomerEmail { get; set; }
+    }
 }

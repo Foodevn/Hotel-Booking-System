@@ -12,12 +12,17 @@ namespace Hotel_Booking_System.Controllers
         private readonly IBookingService _bookingService;
         private readonly IRoomService _roomService;
         private readonly IUserRepository _userRepository;
+        private readonly IPaymentRepository _paymentRepository;
+        private readonly IBookingRepository _bookingRepository;
 
-        public AdminController(IBookingService bookingService, IRoomService roomService, IUserRepository userRepository)
+        public AdminController(IBookingService bookingService, IRoomService roomService,
+            IUserRepository userRepository, IPaymentRepository paymentRepository, IBookingRepository bookingRepository)
         {
             _bookingService = bookingService;
             _roomService = roomService;
             _userRepository = userRepository;
+            _paymentRepository = paymentRepository;
+            _bookingRepository = bookingRepository;
         }
 
         private string GetUserId() => User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "Unknown";
@@ -377,10 +382,152 @@ namespace Hotel_Booking_System.Controllers
             return RedirectToAction("ManageUsers");
         }
 
-        public IActionResult ManagePayments()
+        // GET: Quản lý payments với Decorator Pattern
+        public IActionResult ManagePayments(string? statusFilter, string? methodFilter, DateTime? fromDate, DateTime? toDate)
         {
-            Logger.Instance.LogUserAction(GetUserId(), GetUserName(), "Access Manage Payments", "Viewed payments management page");
-            return View();
+            // Tạo base service
+            var baseService = new PaymentService(_paymentRepository, _bookingRepository);
+
+            // Áp dụng Decorator Pattern: Logging -> Caching
+            IPaymentService paymentService = new CachedPaymentService(
+                new LoggedPaymentService(baseService, GetUserId(), GetUserName())
+            );
+
+            var payments = paymentService.GetAllPayments();
+            var allBookings = _bookingService.GetAllBookings();
+            var allUsers = _userRepository.GetAll();
+
+            // Filter by status
+            if (!string.IsNullOrEmpty(statusFilter))
+            {
+                payments = payments.Where(p => p.PaymentStatus == statusFilter);
+            }
+
+            // Filter by method
+            if (!string.IsNullOrEmpty(methodFilter))
+            {
+                payments = payments.Where(p => p.Method == methodFilter);
+            }
+
+            // Map to ViewModel
+            var paymentDetails = payments.Select(p =>
+            {
+                var booking = allBookings.FirstOrDefault(b => b.Id == p.BookingId);
+                var room = booking != null ? _roomService.GetRoomById(booking.RoomId) : null;
+                var user = booking != null ? allUsers.FirstOrDefault(u => u.Id == booking.UserId) : null;
+
+                return new PaymentDetailViewModel
+                {
+                    PaymentId = p.Id,
+                    BookingId = p.BookingId,
+                    Amount = p.Amount,
+                    Method = p.Method,
+                    Status = p.PaymentStatus,
+                    PaymentDate = booking?.CheckInDate ?? DateTime.Now,
+                    RoomNumber = room?.RoomNumber,
+                    CheckInDate = booking?.CheckInDate ?? DateTime.Now,
+                    CheckOutDate = booking?.CheckOutDate ?? DateTime.Now,
+                    CustomerName = user?.Name,
+                    CustomerEmail = user?.Email
+                };
+            }).ToList();
+
+            // Filter by date range
+            if (fromDate.HasValue)
+            {
+                paymentDetails = paymentDetails.Where(p => p.PaymentDate >= fromDate.Value).ToList();
+            }
+
+            if (toDate.HasValue)
+            {
+                paymentDetails = paymentDetails.Where(p => p.PaymentDate <= toDate.Value).ToList();
+            }
+
+            var model = new PaymentManagementViewModel
+            {
+                Payments = paymentDetails,
+                StatusFilter = statusFilter,
+                MethodFilter = methodFilter,
+                FromDate = fromDate,
+                ToDate = toDate
+            };
+
+            ViewBag.TotalRevenue = paymentService.GetTotalRevenue();
+
+            return View(model);
+        }
+
+        // GET: Chi tiết payment
+        public IActionResult PaymentDetails(int id)
+        {
+            var baseService = new PaymentService(_paymentRepository, _bookingRepository);
+            IPaymentService paymentService = new LoggedPaymentService(baseService, GetUserId(), GetUserName());
+
+            var payment = paymentService.GetPaymentById(id);
+            if (payment == null)
+            {
+                TempData["Error"] = "Không tìm thấy payment!";
+                return RedirectToAction("ManagePayments");
+            }
+
+            var booking = _bookingService.GetAllBookings().FirstOrDefault(b => b.Id == payment.BookingId);
+            var room = booking != null ? _roomService.GetRoomById(booking.RoomId) : null;
+            var user = booking != null ? _userRepository.Get(u => u.Id == booking.UserId) : null;
+
+            var model = new PaymentDetailViewModel
+            {
+                PaymentId = payment.Id,
+                BookingId = payment.BookingId,
+                Amount = payment.Amount,
+                Method = payment.Method,
+                Status = payment.PaymentStatus,
+                PaymentDate = booking?.CheckInDate ?? DateTime.Now,
+                RoomNumber = room?.RoomNumber,
+                CheckInDate = booking?.CheckInDate ?? DateTime.Now,
+                CheckOutDate = booking?.CheckOutDate ?? DateTime.Now,
+                CustomerName = user?.Name,
+                CustomerEmail = user?.Email
+            };
+
+            return View(model);
+        }
+
+        // POST: Cập nhật status payment
+        [HttpPost]
+        public IActionResult UpdatePaymentStatus(int paymentId, string newStatus)
+        {
+            var baseService = new PaymentService(_paymentRepository, _bookingRepository);
+            IPaymentService paymentService = new LoggedPaymentService(baseService, GetUserId(), GetUserName());
+
+            if (paymentService.UpdatePaymentStatus(paymentId, newStatus))
+            {
+                TempData["Success"] = $"Cập nhật trạng thái payment #{paymentId} thành công!";
+            }
+            else
+            {
+                TempData["Error"] = "Cập nhật trạng thái thất bại!";
+            }
+
+            return RedirectToAction("ManagePayments");
+        }
+
+        // POST: Cập nhật method payment
+        [HttpPost]
+        public IActionResult UpdatePaymentMethod(int paymentId, string newMethod)
+        {
+            var baseService = new PaymentService(_paymentRepository, _bookingRepository);
+            IPaymentService paymentService = new LoggedPaymentService(baseService, GetUserId(), GetUserName());
+
+            if (paymentService.UpdatePaymentMethod(paymentId, newMethod))
+            {
+                TempData["Success"] = $"Cập nhật phương thức thanh toán #{paymentId} thành công!";
+            }
+            else
+            {
+                TempData["Error"] = "Cập nhật phương thức thanh toán thất bại!";
+            }
+
+            return RedirectToAction("PaymentDetails", new { id = paymentId });
         }
     }
 }

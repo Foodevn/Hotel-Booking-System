@@ -1,0 +1,320 @@
+@model Models.PaymentDetailViewModel
+
+@{
+    ViewData["Title"] = "Chi tiết Payment";
+}
+
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>
+                <i class="bi bi-credit-card"></i> Chi tiết Payment
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a asp-action="ManagePayments">Quản lý Payments</a></li>
+                    <li class="breadcrumb-item active">Payment #@Model.PaymentId</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <a asp-action="ManagePayments" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Quay lại
+            </a>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Payment Information Card -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-receipt"></i> Thông tin Payment</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small">Payment ID</label>
+                        <p class="mb-0"><strong>#@Model.PaymentId</strong></p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small">Booking ID</label>
+                        <p class="mb-0">
+                            <a asp-action="BookingDetails" asp-route-id="@Model.BookingId">
+                                #@Model.BookingId
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small">Số tiền</label>
+                        <p class="mb-0">
+                            <strong class="text-success fs-4">@Model.Amount.ToString("N0") VND</strong>
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small">Phương thức thanh toán</label>
+                        <p class="mb-0">
+                            @if (Model.Method == "Cash")
+                            {
+                                <span class="badge bg-info fs-6">
+                                    <i class="bi bi-cash"></i> Tiền mặt
+                                </span>
+                            }
+                            else if (Model.Method == "Credit Card")
+                            {
+                                <span class="badge bg-primary fs-6">
+                                    <i class="bi bi-credit-card"></i> Thẻ tín dụng
+                                </span>
+                            }
+                            else if (Model.Method == "Bank Transfer")
+                            {
+                                <span class="badge bg-secondary fs-6">
+                                    <i class="bi bi-bank"></i> Chuyển khoản
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-light text-dark fs-6">@Model.Method</span>
+                            }
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small">Trạng thái</label>
+                        <p class="mb-0">
+                            @if (Model.Status == "Completed" || Model.Status == "Paid")
+                            {
+                                <span class="badge bg-success fs-6">
+                                    <i class="bi bi-check-circle"></i> Hoàn thành
+                                </span>
+                            }
+                            else if (Model.Status == "Pending")
+                            {
+                                <span class="badge bg-warning text-dark fs-6">
+                                    <i class="bi bi-clock"></i> Chờ xử lý
+                                </span>
+                            }
+                            else if (Model.Status == "Failed")
+                            {
+                                <span class="badge bg-danger fs-6">
+                                    <i class="bi bi-x-circle"></i> Thất bại
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary fs-6">@Model.Status</span>
+                            }
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small">Ngày thanh toán</label>
+                        <p class="mb-0">
+                            <i class="bi bi-calendar-event"></i> @Model.PaymentDate.ToString("dd/MM/yyyy")
+                        </p>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-outline-success" data-bs-toggle="modal"
+                            data-bs-target="#statusModal">
+                            <i class="bi bi-pencil-square"></i> Cập nhật trạng thái
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
+                            data-bs-target="#methodModal">
+                            <i class="bi bi-credit-card"></i> Thay đổi phương thức
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer and Booking Info -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-person-circle"></i> Thông tin Khách hàng</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small">Tên khách hàng</label>
+                        <p class="mb-0"><strong>@Model.CustomerName</strong></p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small">Email</label>
+                        <p class="mb-0">
+                            <i class="bi bi-envelope"></i> @Model.CustomerEmail
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="bi bi-door-closed"></i> Thông tin Đặt phòng</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small">Số phòng</label>
+                        <p class="mb-0">
+                            <i class="bi bi-door-closed"></i> <strong>@Model.RoomNumber</strong>
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small">Check-in</label>
+                        <p class="mb-0">
+                            <i class="bi bi-calendar-event"></i> @Model.CheckInDate.ToString("dd/MM/yyyy")
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small">Check-out</label>
+                        <p class="mb-0">
+                            <i class="bi bi-calendar-event"></i> @Model.CheckOutDate.ToString("dd/MM/yyyy")
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small">Số đêm</label>
+                        <p class="mb-0">
+                            <strong>@((Model.CheckOutDate - Model.CheckInDate).Days)</strong> đêm
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Update Status Modal -->
+<div class="modal fade" id="statusModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">
+                    <i class="bi bi-pencil-square"></i> Cập nhật trạng thái Payment
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="UpdatePaymentStatus" method="post">
+                <input type="hidden" name="paymentId" value="@Model.PaymentId" />
+                <div class="modal-body">
+                    <p>Cập nhật trạng thái cho Payment #@Model.PaymentId</p>
+                    <div class="mb-3">
+                        <label class="form-label">Trạng thái mới</label>
+                        <select name="newStatus" class="form-select" required>
+                            <option value="Pending" selected="@(Model.Status == "Pending")">Chờ xử lý</option>
+                            <option value="Paid" selected="@(Model.Status == "Paid")">Đã thanh toán</option>
+                            <option value="Completed" selected="@(Model.Status == "Completed")">Hoàn thành</option>
+                            <option value="Failed" selected="@(Model.Status == "Failed")">Thất bại</option>
+                        </select>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        Trạng thái hiện tại: <strong>@Model.Status</strong>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Xác nhận
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Update Method Modal -->
+<div class="modal fade" id="methodModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">
+                    <i class="bi bi-credit-card"></i> Thay đổi phương thức thanh toán
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="UpdatePaymentMethod" method="post">
+                <input type="hidden" name="paymentId" value="@Model.PaymentId" />
+                <div class="modal-body">
+                    <p>Thay đổi phương thức thanh toán cho Payment #@Model.PaymentId</p>
+                    <div class="mb-3">
+                        <label class="form-label">Phương thức mới</label>
+                        <select name="newMethod" class="form-select" required>
+                            <option value="Cash" selected="@(Model.Method == "Cash")">Tiền mặt</option>
+                            <option value="Credit Card" selected="@(Model.Method == "Credit Card")">Thẻ tín dụng</option>
+                            <option value="Bank Transfer" selected="@(Model.Method == "Bank Transfer")">Chuyển khoản</option>
+                        </select>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        Phương thức hiện tại: <strong>@Model.Method</strong>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i> Xác nhận
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .breadcrumb {
+            background-color: transparent;
+            padding: 0;
+            margin-bottom: 0;
+        }
+
+        .card {
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .modal-header.bg-primary,
+        .modal-header.bg-success {
+            border-bottom: none;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(function () {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+    </script>
+}

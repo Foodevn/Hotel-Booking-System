@@ -13,9 +13,11 @@ Logger.Instance.LogInfo("Application starting...", "Program");
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
 // Register the DbContext with dependency injection
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 
 Logger.Instance.LogInfo("Database context configured", "Program");
 
@@ -85,3 +87,6 @@ Logger.Instance.LogInfo("Application started successfully and ready to handle re
 Logger.Instance.LogInfo("=".PadRight(80, '='), "Program");
 
 app.Run();
+
+
+

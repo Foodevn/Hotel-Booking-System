@@ -71,6 +71,8 @@ Hệ thống Hotel Booking System bao gồm các tài liệu hướng dẫn chi 
    - ✅ Service Layer Pattern
    - ✅ Factory Pattern
    - ✅ Singleton Pattern
+   - ✅ Decorator Pattern
+   - ✅ Strategy Pattern
 
 5. **Views & UI**
    - ✅ Admin Dashboard
@@ -109,6 +111,8 @@ Hotel Booking System/
 - **Service Layer**: Business logic layer
 - **Factory Pattern**: Dynamic room creation
 - **Singleton Pattern**: Logger instance
+- **Decorator Pattern**: Enhance PaymentService với logging & caching
+- **Strategy Pattern**: Payment processing strategies
 - **Dependency Injection**: ASP.NET Core DI
 - **MVC Pattern**: Model-View-Controller
 

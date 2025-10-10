@@ -40,6 +40,42 @@ Hệ thống Hotel Booking System bao gồm các tài liệu hướng dẫn chi 
 - Filter, Search, Statistics
 - Repository & Service Pattern
 
+### 5. 💳 Strategy Pattern - Payment Processing
+**File**: [STRATEGY_PATTERN_README.md](./STRATEGY_PATTERN_README.md)
+
+**Nội dung**:
+- Strategy Pattern implementation
+- Payment strategies (Cash, Credit Card, Bank Transfer)
+- Dynamic algorithm selection
+- Fee calculation & validation
+
+### 6. 🛡️ Proxy Pattern - Access Control & Caching
+**File**: [PROXY_PATTERN_README.md](./PROXY_PATTERN_README.md)
+
+**Nội dung**:
+- Protection Proxy (access control)
+- Virtual Proxy (caching, lazy loading)
+- Logging Proxy (audit trail)
+- Performance optimization
+
+### 7. 🎨 Design Patterns Summary
+**File**: [DESIGN_PATTERNS_SUMMARY.md](./DESIGN_PATTERNS_SUMMARY.md)
+
+**Nội dung**:
+- Tổng hợp 8 Design Patterns
+- Cách sử dụng từng pattern
+- Pattern interactions
+- SOLID principles
+
+### 8. 📖 All Patterns Quick Reference
+**File**: [ALL_PATTERNS_QUICK_REFERENCE.md](./ALL_PATTERNS_QUICK_REFERENCE.md)
+
+**Nội dung**:
+- Quick reference cho tất cả patterns
+- Code examples
+- When to use guide
+- Best practices
+
 ---
 
 ## 🎯 Tính năng chính
@@ -72,6 +108,7 @@ Hệ thống Hotel Booking System bao gồm các tài liệu hướng dẫn chi 
    - ✅ Factory Pattern
    - ✅ Singleton Pattern
    - ✅ Decorator Pattern
+   - ✅ Proxy Pattern
    - ✅ Strategy Pattern
 
 5. **Views & UI**
@@ -112,6 +149,7 @@ Hotel Booking System/
 - **Factory Pattern**: Dynamic room creation
 - **Singleton Pattern**: Logger instance
 - **Decorator Pattern**: Enhance PaymentService với logging & caching
+- **Proxy Pattern**: Access control, caching, và logging cho services
 - **Strategy Pattern**: Payment processing strategies
 - **Dependency Injection**: ASP.NET Core DI
 - **MVC Pattern**: Model-View-Controller

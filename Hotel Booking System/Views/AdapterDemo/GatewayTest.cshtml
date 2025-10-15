@@ -1,0 +1,199 @@
+@{
+    ViewData["Title"] = $"{ViewBag.GatewayName} Test Result";
+    var result = ViewBag.Result as Dictionary<string, dynamic>;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-gear"></i> @ViewBag.GatewayName Payment Gateway Test
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Adapter Demo</a></li>
+                    <li class="breadcrumb-item active">@ViewBag.GatewayName Test</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    @if (result != null && result.ContainsKey("Error"))
+    {
+        <div class="alert alert-danger">
+            <h5><i class="bi bi-exclamation-triangle"></i> Error</h5>
+            <p>@result["Error"]</p>
+        </div>
+    }
+    else if (result != null)
+    {
+        <!-- Gateway Info -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="bi bi-info-circle"></i> Gateway Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <tr>
+                                <th>Gateway Name:</th>
+                                <td><strong>@result["GatewayName"]</strong></td>
+                            </tr>
+                            <tr>
+                                <th>Supported Currencies:</th>
+                                <td>@result["SupportedCurrencies"]</td>
+                            </tr>
+                            <tr>
+                                <th>Transaction ID:</th>
+                                <td><code>@result["TransactionId"]</code></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-clipboard-check"></i> Test Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <strong>Payment:</strong>
+                            @if (result["PaymentSuccess"])
+                            {
+                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> SUCCESS</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger"><i class="bi bi-x-circle"></i> FAILED</span>
+                            }
+                        </div>
+                        <div class="mb-2">
+                            <strong>Verification:</strong>
+                            @if (result["VerificationSuccess"])
+                            {
+                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> SUCCESS</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning"><i class="bi bi-exclamation-circle"></i> FAILED</span>
+                            }
+                        </div>
+                        <div>
+                            <strong>Refund:</strong>
+                            @if (result["RefundSuccess"])
+                            {
+                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> SUCCESS</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary"><i class="bi bi-dash-circle"></i> N/A</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Details -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="bi bi-cash-coin"></i> Payment Process</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert @(result["PaymentSuccess"] ? "alert-success" : "alert-danger")">
+                            <h6><i class="bi bi-1-circle"></i> Step 1: Process Payment</h6>
+                            <p class="mb-0"><strong>Status:</strong> @(result["PaymentSuccess"] ? "Success" : "Failed")</p>
+                            <p class="mb-0"><strong>Message:</strong> @result["PaymentMessage"]</p>
+                            @if (!string.IsNullOrEmpty(result["PaymentUrl"]))
+                            {
+                                <p class="mb-0"><strong>Payment URL:</strong> <a href="@result["PaymentUrl"]" target="_blank">@result["PaymentUrl"]</a></p>
+                            }
+                        </div>
+
+                        @if (result.ContainsKey("VerificationMessage"))
+                        {
+                            <div class="alert @(result["VerificationSuccess"] ? "alert-success" : "alert-warning")">
+                                <h6><i class="bi bi-2-circle"></i> Step 2: Verify Payment</h6>
+                                <p class="mb-0"><strong>Status:</strong> @(result["VerificationSuccess"] ? "Verified" : "Not Verified")</p>
+                                <p class="mb-0"><strong>Message:</strong> @result["VerificationMessage"]</p>
+                            </div>
+                        }
+
+                        @if (result.ContainsKey("RefundMessage"))
+                        {
+                            <div class="alert @(result["RefundSuccess"] ? "alert-success" : "alert-secondary")">
+                                <h6><i class="bi bi-3-circle"></i> Step 3: Refund Payment</h6>
+                                <p class="mb-0"><strong>Status:</strong> @(result["RefundSuccess"] ? "Refunded" : "Skipped")</p>
+                                <p class="mb-0"><strong>Message:</strong> @result["RefundMessage"]</p>
+                                @if (result.ContainsKey("RefundId") && !string.IsNullOrEmpty(result["RefundId"]))
+                                {
+                                    <p class="mb-0"><strong>Refund ID:</strong> <code>@result["RefundId"]</code></p>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Adapter Explanation -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-warning">
+                    <div class="card-header bg-warning">
+                        <h5 class="mb-0"><i class="bi bi-lightbulb"></i> How Adapter Works Here</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>The <strong>@ViewBag.GatewayName Adapter</strong> converts our unified <code>IExternalPaymentGateway</code> interface to the specific API of @ViewBag.GatewayName:</p>
+
+                        <ol>
+                            <li><strong>Request Conversion:</strong> <code>PaymentGatewayRequest</code> → @ViewBag.GatewayName specific format</li>
+                            <li><strong>API Call:</strong> Calls @ViewBag.GatewayName API with their expected parameters</li>
+                            <li><strong>Response Conversion:</strong> @ViewBag.GatewayName response → <code>PaymentGatewayResponse</code></li>
+                        </ol>
+
+                        <div class="alert alert-info mt-3">
+                            <strong>Key Benefit:</strong> The controller code doesn't need to know about @ViewBag.GatewayName's specific API. 
+                            It only works with <code>IExternalPaymentGateway</code> interface!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Actions -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Adapter Demo
+            </a>
+            <a asp-action="CompareGateways" class="btn btn-info">
+                <i class="bi bi-bar-chart"></i> Compare All Gateways
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    code {
+        background-color: #f4f4f4;
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+
+    .bi {
+        vertical-align: middle;
+    }
+</style>

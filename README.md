@@ -58,16 +58,25 @@ Hệ thống Hotel Booking System bao gồm các tài liệu hướng dẫn chi 
 - Logging Proxy (audit trail)
 - Performance optimization
 
-### 7. 🎨 Design Patterns Summary
+### 7. 🔌 Adapter Pattern - Payment Gateway Integration
+**File**: [ADAPTER_PATTERN_README.md](./ADAPTER_PATTERN_README.md)
+
+**Nội dung**:
+- Adapter Pattern implementation
+- Integrate external payment gateways (Stripe, VNPay)
+- Unified interface for incompatible APIs
+- Easy to add new gateways
+
+### 8. 🎨 Design Patterns Summary
 **File**: [DESIGN_PATTERNS_SUMMARY.md](./DESIGN_PATTERNS_SUMMARY.md)
 
 **Nội dung**:
-- Tổng hợp 8 Design Patterns
+- Tổng hợp 9 Design Patterns
 - Cách sử dụng từng pattern
 - Pattern interactions
 - SOLID principles
 
-### 8. 📖 All Patterns Quick Reference
+### 9. 📖 All Patterns Quick Reference
 **File**: [ALL_PATTERNS_QUICK_REFERENCE.md](./ALL_PATTERNS_QUICK_REFERENCE.md)
 
 **Nội dung**:

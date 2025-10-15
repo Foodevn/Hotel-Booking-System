@@ -2,7 +2,7 @@
 
 ## 📋 Danh sách các Design Patterns đã áp dụng
 
-Hệ thống Hotel Booking System sử dụng **8 Design Patterns** chính:
+Hệ thống Hotel Booking System sử dụng **9 Design Patterns** chính:
 
 | # | Pattern | Category | Vị trí | Mục đích |
 |---|---------|----------|--------|----------|
@@ -11,9 +11,10 @@ Hệ thống Hotel Booking System sử dụng **8 Design Patterns** chính:
 | 3 | **Repository** | Structural | `DataAccess/Repository/` | Tách biệt data access logic |
 | 4 | **Decorator** | Structural | `Services/PaymentService.cs` | Thêm logging & caching cho PaymentService |
 | 5 | **Proxy** | Structural | `Services/Proxies/` | Access control, caching, logging |
-| 6 | **Strategy** | Behavioral | `Services/PaymentStrategies/` | Xử lý các phương thức thanh toán |
-| 7 | **MVC** | Architectural | Toàn bộ app | Model-View-Controller architecture |
-| 8 | **Service Layer** | Architectural | `Services/` | Encapsulate business logic |
+| 6 | **Adapter** | Structural | `Services/Adapters/` | Tích hợp external payment gateways |
+| 7 | **Strategy** | Behavioral | `Services/PaymentStrategies/` | Xử lý các phương thức thanh toán |
+| 8 | **MVC** | Architectural | Toàn bộ app | Model-View-Controller architecture |
+| 9 | **Service Layer** | Architectural | `Services/` | Encapsulate business logic |
 
 ---
 
@@ -354,7 +355,154 @@ public class BookingServiceProxy : IBookingService
 
 ---
 
-## 6️⃣ Strategy Pattern
+## 6️⃣ Adapter Pattern
+
+### 📍 Vị trí
+`Services/Adapters/`
+
+### 🎯 Mục đích
+Convert interface của các third-party payment gateways (Stripe, VNPay) thành unified interface mà hệ thống mong đợi, cho phép tích hợp dễ dàng nhiều payment gateways khác nhau.
+
+### 💡 Implementation
+
+**Target Interface:**
+```csharp
+public interface IExternalPaymentGateway
+{
+    Task<PaymentGatewayResponse> ProcessPaymentAsync(PaymentGatewayRequest request);
+    Task<PaymentVerificationResult> VerifyPaymentAsync(string transactionId);
+    Task<RefundResult> RefundPaymentAsync(string transactionId, decimal amount, string reason);
+    
+    string GatewayName { get; }
+    string[] SupportedCurrencies { get; }
+}
+```
+
+**Adaptee Example (Stripe API):**
+```csharp
+// Third-party API with incompatible interface
+public class StripeAPI
+{
+    public StripeChargeResponse CreateCharge(StripeChargeRequest request)
+    {
+        // Stripe uses cents, ChargeId, Unix timestamp
+        // Different from our system
+    }
+}
+```
+
+**Adapter Implementation:**
+```csharp
+public class StripePaymentAdapter : IExternalPaymentGateway
+{
+    private readonly StripeAPI _stripeApi;
+    
+    public string GatewayName => "Stripe";
+    public string[] SupportedCurrencies => new[] { "VND", "USD", "EUR", "GBP" };
+    
+    public async Task<PaymentGatewayResponse> ProcessPaymentAsync(PaymentGatewayRequest request)
+    {
+        // ADAPT: Convert our format to Stripe format
+        var stripeRequest = new StripeChargeRequest
+        {
+            AmountInCents = (long)(request.Amount * 100),  // Convert VND to cents
+            CurrencyCode = request.Currency.ToLower(),
+            CustomerEmail = request.CustomerEmail
+        };
+        
+        // Call Stripe API
+        var stripeResponse = await Task.Run(() => _stripeApi.CreateCharge(stripeRequest));
+        
+        // ADAPT: Convert Stripe response back to our format
+        return new PaymentGatewayResponse
+        {
+            Success = stripeResponse.Paid,
+            TransactionId = stripeResponse.ChargeId,
+            Amount = stripeResponse.AmountCharged / 100m,
+            CreatedAt = DateTimeOffset.FromUnixTimeSeconds(stripeResponse.CreatedTimestamp).DateTime,
+            Status = stripeResponse.Status
+        };
+    }
+}
+```
+
+**Multiple Adapters:**
+```csharp
+// VNPay Adapter (Vietnamese gateway)
+public class VNPayPaymentAdapter : IExternalPaymentGateway
+{
+    private readonly VNPayAPI _vnpayApi;
+    
+    public string GatewayName => "VNPay";
+    public string[] SupportedCurrencies => new[] { "VND" };
+    
+    public async Task<PaymentGatewayResponse> ProcessPaymentAsync(PaymentGatewayRequest request)
+    {
+        // Adapt to VNPay's Vietnamese API
+        var vnpayRequest = new VNPayPaymentRequest
+        {
+            MaDonHang = GenerateOrderCode(),
+            SoTien = request.Amount,
+            NoiDung = request.Description
+        };
+        
+        var vnpayResponse = await Task.Run(() => _vnpayApi.TaoUrlThanhToan(vnpayRequest));
+        
+        return new PaymentGatewayResponse
+        {
+            Success = vnpayResponse.ThanhCong,
+            TransactionId = vnpayResponse.MaGiaoDich,
+            PaymentUrl = vnpayResponse.UrlThanhToan
+        };
+    }
+}
+```
+
+### ✅ Ưu điểm
+- **Unified Interface** - Sử dụng cùng interface cho tất cả payment gateways
+- **Easy Integration** - Thêm gateway mới chỉ cần tạo adapter
+- **Flexible Switching** - Dễ dàng chuyển đổi giữa các gateways
+- **Testability** - Mock adapter cho unit testing
+- **Incompatible Resolution** - Giải quyết API không tương thích (Stripe dùng cents, VNPay dùng VND)
+- **Open/Closed Principle** - Mở rộng không cần sửa code cũ
+
+### 📝 Sử dụng
+```csharp
+// Client code - Same for all gateways!
+IExternalPaymentGateway gateway;
+
+if (useStripe)
+    gateway = new StripePaymentAdapter("api_key", "secret");
+else
+    gateway = new VNPayPaymentAdapter("tmn_code", "hash");
+
+var request = new PaymentGatewayRequest
+{
+    Amount = 1000000,
+    Currency = "VND",
+    CustomerEmail = "customer@example.com"
+};
+
+var response = await gateway.ProcessPaymentAsync(request);
+
+if (response.Success)
+{
+    await gateway.VerifyPaymentAsync(response.TransactionId);
+}
+```
+
+### 🎯 Use Cases
+- **Payment Gateways**: Stripe, VNPay, PayPal, MoMo
+- **Shipping Providers**: GHN, GHTK, ViettelPost
+- **Email Services**: SendGrid, Mailgun, AWS SES
+- **SMS Providers**: Twilio, Nexmo, Esms
+
+### 📖 Tài liệu
+[ADAPTER_PATTERN_README.md](./ADAPTER_PATTERN_README.md)
+
+---
+
+## 7️⃣ Strategy Pattern
 
 ### 📍 Vị trí
 `Services/PaymentStrategies/`
@@ -438,7 +586,7 @@ var result2 = context.ExecutePayment(1000000, payment);
 
 ---
 
-## 7️⃣ MVC Pattern
+## 8️⃣ MVC Pattern
 
 ### 📍 Vị trí
 Toàn bộ ứng dụng ASP.NET Core
@@ -490,7 +638,7 @@ public class RoomController : Controller
 
 ---
 
-## 8️⃣ Service Layer Pattern
+## 9️⃣ Service Layer Pattern
 
 ### 📍 Vị trí
 `Services/`

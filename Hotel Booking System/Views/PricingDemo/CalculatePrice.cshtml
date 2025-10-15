@@ -1,0 +1,157 @@
+@{
+    ViewData["Title"] = "Decorator Pattern - Tính Giá Phòng";
+}
+
+<div class="container mt-5">
+    <h1 class="mb-4">
+        <i class="fas fa-calculator"></i> Decorator Pattern Demo
+    </h1>
+    <p class="lead">Tính giá phòng với các dịch vụ bổ sung</p>
+
+    <div class="row">
+        <!-- Giá cơ bản -->
+        <div class="col-md-12 mb-3">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">1. Giá Cơ Bản</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Mô tả:</strong> @ViewBag.BasicDescription</p>
+                    <h4 class="text-primary">@String.Format("{0:N0}", ViewBag.BasicPrice) VNĐ</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thêm ăn sáng -->
+        <div class="col-md-12 mb-3">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">2. + Ăn Sáng</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Mô tả:</strong> @ViewBag.WithBreakfastDescription</p>
+                    <h4 class="text-success">@String.Format("{0:N0}", ViewBag.WithBreakfastPrice) VNĐ</h4>
+                    <small class="text-muted">Tăng: @String.Format("{0:N0}", ViewBag.WithBreakfastPrice - ViewBag.BasicPrice) VNĐ</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thêm giường phụ -->
+        <div class="col-md-12 mb-3">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">3. + Giường Phụ</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Mô tả:</strong> @ViewBag.WithExtraBedDescription</p>
+                    <h4 class="text-info">@String.Format("{0:N0}", ViewBag.WithExtraBedPrice) VNĐ</h4>
+                    <small class="text-muted">Tăng: @String.Format("{0:N0}", ViewBag.WithExtraBedPrice - ViewBag.WithBreakfastPrice) VNĐ</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thêm checkout muộn -->
+        <div class="col-md-12 mb-3">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">4. + Checkout Muộn</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Mô tả:</strong> @ViewBag.WithLateCheckoutDescription</p>
+                    <h4 class="text-warning">@String.Format("{0:N0}", ViewBag.WithLateCheckoutPrice) VNĐ</h4>
+                    <small class="text-muted">Tăng: @String.Format("{0:N0}", ViewBag.WithLateCheckoutPrice - ViewBag.WithExtraBedPrice) VNĐ</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thêm đón sân bay -->
+        <div class="col-md-12 mb-3">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">5. + Đón Sân Bay</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Mô tả:</strong> @ViewBag.WithAirportPickupDescription</p>
+                    <h4 class="text-secondary">@String.Format("{0:N0}", ViewBag.WithAirportPickupPrice) VNĐ</h4>
+                    <small class="text-muted">Tăng: @String.Format("{0:N0}", ViewBag.WithAirportPickupPrice - ViewBag.WithLateCheckoutPrice) VNĐ</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thêm spa -->
+        <div class="col-md-12 mb-3">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">6. + Spa Service (Tổng Cuối Cùng)</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Mô tả đầy đủ:</strong></p>
+                    <p class="text-muted">@ViewBag.FinalDescription</p>
+                    <h3 class="text-danger"><strong>@String.Format("{0:N0}", ViewBag.FinalPrice) VNĐ</strong></h3>
+                    <small class="text-muted">Tăng: @String.Format("{0:N0}", ViewBag.FinalPrice - ViewBag.WithAirportPickupPrice) VNĐ</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Combo 2 -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="card border-primary">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-star"></i> Combo 2: Gói Cơ Bản + Ăn Sáng + Checkout Muộn</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Mô tả:</strong> @ViewBag.Combo2Description</p>
+                    <h4 class="text-primary">@String.Format("{0:N0}", ViewBag.Combo2Price) VNĐ</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Giải thích Pattern -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                <h5><i class="fas fa-info-circle"></i> Decorator Pattern</h5>
+                <p><strong>Mô tả:</strong> Decorator Pattern cho phép thêm các tính năng mới vào đối tượng một cách linh hoạt bằng cách "bọc" (wrap) đối tượng gốc trong các decorator objects.</p>
+                
+                <p><strong>Lợi ích:</strong></p>
+                <ul>
+                    <li>✅ Thêm tính năng mà không thay đổi code gốc (Open/Closed Principle)</li>
+                    <li>✅ Linh hoạt kết hợp nhiều decorators theo bất kỳ thứ tự nào</li>
+                    <li>✅ Tránh tạo quá nhiều subclasses</li>
+                    <li>✅ Dễ dàng thêm/bỏ services trong runtime</li>
+                </ul>
+
+                <p><strong>Áp dụng trong hệ thống:</strong></p>
+                <ul>
+                    <li>BaseRoomPricing: Component gốc (giá phòng cơ bản)</li>
+                    <li>BreakfastDecorator: Thêm phí ăn sáng</li>
+                    <li>ExtraBedDecorator: Thêm phí giường phụ</li>
+                    <li>LateCheckoutDecorator: Thêm phí checkout muộn</li>
+                    <li>AirportPickupDecorator: Thêm phí đón sân bay</li>
+                    <li>SpaServiceDecorator: Thêm phí spa</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-12 text-center">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+</style>

@@ -1,0 +1,218 @@
+@{
+    ViewData["Title"] = "Adapter Pattern Benefits";
+    var benefits = ViewBag.Benefits as List<Hotel_Booking_System.Controllers.AdapterBenefit>;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-star-fill"></i> Adapter Pattern Benefits
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Adapter Demo</a></li>
+                    <li class="breadcrumb-item active">Benefits</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    @if (benefits != null && benefits.Any())
+    {
+        @foreach (var (benefit, index) in benefits.Select((b, i) => (b, i)))
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">
+                                <i class="bi bi-@(index + 1)-circle-fill"></i> @benefit.Title
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="lead">@benefit.Description</p>
+                            <div class="alert alert-success">
+                                <strong><i class="bi bi-code-square"></i> Example:</strong>
+                                <p class="mb-0 mt-2">@benefit.Example</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+
+    <!-- Additional Benefits Explanation -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-warning">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0"><i class="bi bi-diagram-3"></i> How It Works</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Problem Without Adapter:</h6>
+                    <pre class="bg-light p-3"><code class="language-csharp">// Tightly coupled to specific APIs
+if (gateway == "Stripe")
+{
+    var stripe = new StripeAPI("key", "secret");
+    var stripeReq = new StripeChargeRequest
+    {
+        AmountInCents = (long)(amount * 100),  // Manual conversion
+        CurrencyCode = "vnd"
+    };
+    var stripeRes = stripe.CreateCharge(stripeReq);
+    transactionId = stripeRes.ChargeId;       // Different property name
+}
+else if (gateway == "VNPay")
+{
+    var vnpay = new VNPayAPI("tmn", "hash");
+    var vnpayReq = new VNPayPaymentRequest
+    {
+        SoTien = amount,                       // Vietnamese property
+        MaDonHang = GenerateCode()
+    };
+    var vnpayRes = vnpay.TaoUrlThanhToan(vnpayReq);  // Vietnamese method
+    transactionId = vnpayRes.MaGiaoDich;      // Different property name
+}
+// Adding PayPal? Copy-paste all this code again!</code></pre>
+
+                    <h6 class="mt-4">Solution With Adapter:</h6>
+                    <pre class="bg-light p-3"><code class="language-csharp">// Loosely coupled through unified interface
+IExternalPaymentGateway gateway = CreateAdapter(gatewayType);
+
+var request = new PaymentGatewayRequest
+{
+    Amount = amount,
+    Currency = "VND",
+    CustomerEmail = "customer@example.com"
+};
+
+var response = await gateway.ProcessPaymentAsync(request);
+string transactionId = response.TransactionId;
+
+// Adding PayPal? Just create PayPalAdapter - NO client code change!</code></pre>
+
+                    <div class="alert alert-info mt-3">
+                        <strong><i class="bi bi-lightbulb"></i> Key Insight:</strong>
+                        Adapter Pattern giúp code của bạn depend on abstractions (interface), không phải concrete implementations (specific APIs).
+                        Đây chính là <strong>Dependency Inversion Principle</strong>!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-World Analogy -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-globe"></i> Real-World Analogy</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="bi bi-plug"></i> Power Adapter (Travel Adapter)</h6>
+                            <p>Khi đi du lịch, các nước có ổ cắm điện khác nhau:</p>
+                            <ul>
+                                <li><strong>US:</strong> Type A/B (flat pins)</li>
+                                <li><strong>UK:</strong> Type G (3 rectangular pins)</li>
+                                <li><strong>EU:</strong> Type C (2 round pins)</li>
+                            </ul>
+                            <p>Bạn dùng <strong>travel adapter</strong> để connect thiết bị Việt Nam vào ổ cắm nước ngoài.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="bi bi-credit-card"></i> Payment Gateway Adapter</h6>
+                            <p>Tương tự, các payment gateways có API khác nhau:</p>
+                            <ul>
+                                <li><strong>Stripe:</strong> Uses cents, ChargeId, Unix timestamp</li>
+                                <li><strong>VNPay:</strong> Uses VND, MaGiaoDich, Vietnamese methods</li>
+                                <li><strong>PayPal:</strong> Uses OrderId, different response format</li>
+                            </ul>
+                            <p>Bạn dùng <strong>Adapter Pattern</strong> để connect hệ thống với các gateways khác nhau.</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success mt-3">
+                        <strong>Analogy:</strong> Adapter Pattern is like a travel adapter for code - it lets incompatible things work together!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design Principles -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-shield-check"></i> SOLID Principles Applied</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6><i class="bi bi-1-circle-fill text-primary"></i> Single Responsibility</h6>
+                            <p>Mỗi adapter có 1 nhiệm vụ duy nhất: convert interface của 1 gateway</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="bi bi-2-circle-fill text-primary"></i> Open/Closed Principle</h6>
+                            <p>Open for extension (thêm adapter mới), Closed for modification (không sửa code cũ)</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="bi bi-5-circle-fill text-primary"></i> Dependency Inversion</h6>
+                            <p>Client depends on <code>IExternalPaymentGateway</code>, không phải concrete adapters</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Adapter Demo
+            </a>
+            <a asp-action="CompareGateways" class="btn btn-info">
+                <i class="bi bi-bar-chart"></i> Compare Gateways
+            </a>
+            <a href="~/ADAPTER_PATTERN_README.md" class="btn btn-primary" target="_blank">
+                <i class="bi bi-book"></i> Read Full Documentation
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .card:hover {
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    code {
+        background-color: #f4f4f4;
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+
+    pre {
+        border-radius: 5px;
+        overflow-x: auto;
+    }
+
+    .bi {
+        vertical-align: middle;
+    }
+
+    .lead {
+        font-size: 1.1rem;
+        font-weight: 300;
+    }
+</style>

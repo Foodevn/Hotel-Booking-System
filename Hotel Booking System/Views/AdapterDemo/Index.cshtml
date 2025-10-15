@@ -1,0 +1,216 @@
+@{
+    ViewData["Title"] = "Adapter Pattern Demo";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-plug"></i> Adapter Pattern Demo
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li class="breadcrumb-item active">Adapter Pattern Demo</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Pattern Overview -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Adapter Pattern là gì?</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Adapter Pattern</strong> là một Structural Design Pattern cho phép các interface không tương thích có thể làm việc cùng nhau.</p>
+                    <ul>
+                        <li><strong>Purpose:</strong> Convert interface của một class thành interface khác mà client mong đợi</li>
+                        <li><strong>Use Case:</strong> Tích hợp third-party APIs (Stripe, VNPay, PayPal) vào hệ thống</li>
+                        <li><strong>Benefit:</strong> Không cần thay đổi code của third-party library hoặc existing code</li>
+                    </ul>
+
+                    <div class="alert alert-info mt-3">
+                        <strong>Ví dụ trong dự án:</strong> Stripe API dùng "cents", VNPay dùng "VND" và có tên method bằng tiếng Việt. 
+                        Adapter giúp convert sang unified interface <code>IExternalPaymentGateway</code>.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Architecture Diagram -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="bi bi-diagram-3"></i> Architecture</h5>
+                </div>
+                <div class="card-body">
+                    <pre class="bg-light p-3" style="font-family: 'Courier New', monospace; font-size: 12px;">
+┌─────────────────────────────────────────────────────────────┐
+│                    CLIENT CODE                              │
+│              (AdapterDemoController)                        │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      │ Uses unified interface
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│          TARGET INTERFACE                                   │
+│      IExternalPaymentGateway                                │
+│  + ProcessPaymentAsync()                                    │
+│  + VerifyPaymentAsync()                                     │
+│  + RefundPaymentAsync()                                     │
+└──────────────┬──────────────────────┬───────────────────────┘
+               │                      │
+         ┌─────┴─────┐          ┌─────┴─────┐
+         │           │          │           │
+         ▼           ▼          ▼           ▼
+┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+│   ADAPTERS   │ │   ADAPTERS   │ │   ADAPTERS   │
+│    Stripe    │ │    VNPay     │ │   PayPal     │
+│   Adapter    │ │   Adapter    │ │   Adapter    │
+└──────┬───────┘ └──────┬───────┘ └──────┬───────┘
+       │                │                │
+       │ Adapts         │ Adapts         │ Adapts
+       ▼                ▼                ▼
+┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+│  ADAPTEES    │ │  ADAPTEES    │ │  ADAPTEES    │
+│  StripeAPI   │ │  VNPayAPI    │ │  PayPalAPI   │
+│ (3rd party)  │ │ (3rd party)  │ │ (3rd party)  │
+└──────────────┘ └──────────────┘ └──────────────┘
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Options -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-success">
+                <div class="card-body text-center">
+                    <i class="bi bi-credit-card" style="font-size: 3rem; color: #635bff;"></i>
+                    <h5 class="card-title mt-3">Stripe Payment</h5>
+                    <p class="card-text">Test Stripe payment gateway through adapter</p>
+                    <a asp-action="StripeDemo" class="btn btn-primary">
+                        <i class="bi bi-play-circle"></i> Test Stripe
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-warning">
+                <div class="card-body text-center">
+                    <i class="bi bi-currency-exchange" style="font-size: 3rem; color: #0088cc;"></i>
+                    <h5 class="card-title mt-3">VNPay Payment</h5>
+                    <p class="card-text">Test VNPay payment gateway through adapter</p>
+                    <a asp-action="VNPayDemo" class="btn btn-warning">
+                        <i class="bi bi-play-circle"></i> Test VNPay
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-info">
+                <div class="card-body text-center">
+                    <i class="bi bi-bar-chart" style="font-size: 3rem; color: #17a2b8;"></i>
+                    <h5 class="card-title mt-3">Compare Gateways</h5>
+                    <p class="card-text">Compare all payment gateways side by side</p>
+                    <a asp-action="CompareGateways" class="btn btn-info">
+                        <i class="bi bi-lightning"></i> Compare All
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Adapter Benefits -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-check-circle"></i> Benefits</h5>
+                </div>
+                <div class="card-body">
+                    <a asp-action="AdapterBenefits" class="btn btn-success">
+                        <i class="bi bi-list-check"></i> View All Adapter Benefits
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Code Example -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-code-slash"></i> Code Example</h5>
+                </div>
+                <div class="card-body">
+                    <pre class="bg-light p-3"><code class="language-csharp">// Client code - Sử dụng unified interface
+IExternalPaymentGateway gateway;
+
+// Dễ dàng switch giữa các gateway
+if (useStripe)
+    gateway = new StripePaymentAdapter("api_key", "secret");
+else
+    gateway = new VNPayPaymentAdapter("tmn_code", "hash_secret");
+
+// Cùng một cách sử dụng cho mọi gateway
+var request = new PaymentGatewayRequest
+{
+    Amount = 1000000,
+    Currency = "VND",
+    CustomerEmail = "customer@example.com",
+    Description = "Booking payment"
+};
+
+var response = await gateway.ProcessPaymentAsync(request);
+
+if (response.Success)
+{
+    // Verify payment
+    var verification = await gateway.VerifyPaymentAsync(response.TransactionId);
+    
+    // Refund if needed
+    if (needRefund)
+    {
+        var refund = await gateway.RefundPaymentAsync(
+            response.TransactionId, 
+            500000, 
+            "Customer request"
+        );
+    }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    pre {
+        border-radius: 5px;
+        overflow-x: auto;
+    }
+
+    .bi {
+        vertical-align: middle;
+    }
+</style>

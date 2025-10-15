@@ -1,0 +1,170 @@
+@{
+    ViewData["Title"] = "Strategy Pattern - Payment Demo";
+}
+
+<div class="container mt-5">
+    <h1 class="mb-4">
+        <i class="fas fa-credit-card"></i> Strategy Pattern Demo - Payment Methods
+    </h1>
+    <p class="lead">So sánh các phương thức thanh toán</p>
+
+    <div class="alert alert-info">
+        <h5><i class="fas fa-info-circle"></i> Thông tin đặt phòng</h5>
+        <p><strong>Tổng giá phòng:</strong> @String.Format("{0:N0}", ViewBag.BookingAmount) VNĐ</p>
+    </div>
+
+    @{
+        int index = 1;
+        foreach (var result in ViewBag.Results)
+        {
+            string cardClass = result.Success ? "border-success" : "border-danger";
+            string badgeClass = result.Success ? "badge-success" : "badge-danger";
+            
+            <div class="card mb-4 @cardClass">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        @index. @result.PaymentMethod
+                        <span class="badge @badgeClass float-right">
+                            @(result.Success ? "✓ Thành công" : "✗ Thất bại")
+                        </span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (result.Success)
+                    {
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Transaction ID:</strong> <code>@result.TransactionId</code></p>
+                                <p><strong>Payment Details:</strong> @result.PaymentDetails</p>
+                            </div>
+                            <div class="col-md-6 text-right">
+                                <p><strong>Giá gốc:</strong> @String.Format("{0:N0}", result.Amount) VNĐ</p>
+                                <p><strong>Phí xử lý:</strong> 
+                                    <span class="text-danger">+@String.Format("{0:N0}", result.ProcessingFee) VNĐ</span>
+                                    (@String.Format("{0:N2}", (result.ProcessingFee/result.Amount*100))%)
+                                </p>
+                                <h4 class="text-primary"><strong>Tổng cộng: @String.Format("{0:N0}", result.TotalAmount) VNĐ</strong></h4>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-danger"><strong>Lỗi:</strong> @result.Message</p>
+                    }
+                </div>
+            </div>
+            index++;
+        }
+    }
+
+    <!-- So sánh phí -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar"></i> So sánh phí xử lý</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Phương thức</th>
+                                <th>Phí xử lý</th>
+                                <th>Tỷ lệ (%)</th>
+                                <th>Tổng thanh toán</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var result in ViewBag.Results)
+                            {
+                                if (result.Success)
+                                {
+                                    <tr>
+                                        <td><strong>@result.PaymentMethod</strong></td>
+                                        <td>@String.Format("{0:N0}", result.ProcessingFee) VNĐ</td>
+                                        <td>@String.Format("{0:N2}", (result.ProcessingFee/result.Amount*100))%</td>
+                                        <td class="text-primary"><strong>@String.Format("{0:N0}", result.TotalAmount) VNĐ</strong></td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Giải thích Pattern -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="alert alert-success">
+                <h5><i class="fas fa-lightbulb"></i> Strategy Pattern</h5>
+                <p><strong>Mô tả:</strong> Strategy Pattern cho phép định nghĩa một họ các thuật toán, đóng gói từng thuật toán và làm cho chúng có thể thay thế lẫn nhau. Strategy cho phép thuật toán thay đổi độc lập với client sử dụng nó.</p>
+                
+                <p><strong>Lợi ích:</strong></p>
+                <ul>
+                    <li>✅ Dễ dàng thêm phương thức thanh toán mới mà không sửa code cũ</li>
+                    <li>✅ Tránh nhiều câu lệnh if-else phức tạp</li>
+                    <li>✅ Tuân thủ Open/Closed Principle</li>
+                    <li>✅ Mỗi strategy có trách nhiệm riêng, dễ test</li>
+                    <li>✅ Linh hoạt chuyển đổi giữa các strategies trong runtime</li>
+                </ul>
+
+                <p><strong>Áp dụng trong hệ thống:</strong></p>
+                <ul>
+                    <li><strong>IPaymentStrategy:</strong> Interface chung cho tất cả strategies</li>
+                    <li><strong>CreditCardPaymentStrategy:</strong> Xử lý thanh toán thẻ tín dụng (Phí: 2.5%)</li>
+                    <li><strong>VNPayPaymentStrategy:</strong> Xử lý thanh toán VNPay (Phí: 1.5%)</li>
+                    <li><strong>MoMoPaymentStrategy:</strong> Xử lý thanh toán MoMo (Phí: 1%)</li>
+                    <li><strong>PayPalPaymentStrategy:</strong> Xử lý thanh toán PayPal (Phí: 3.4% + 10k)</li>
+                    <li><strong>CashPaymentStrategy:</strong> Xử lý thanh toán tiền mặt (Không phí)</li>
+                    <li><strong>PaymentContext:</strong> Context quản lý và thực thi strategy</li>
+                </ul>
+
+                <p><strong>Sử dụng:</strong></p>
+                <pre><code>// Chọn strategy
+var strategy = new CreditCardPaymentStrategy("1234...", "123", "12/2025", "Name");
+var context = new PaymentContext(strategy);
+
+// Thực hiện thanh toán
+var result = context.ExecutePayment(amount, customerInfo);
+
+// Đổi strategy trong runtime
+context.SetPaymentStrategy(new VNPayPaymentStrategy("0901234567"));
+var result2 = context.ExecutePayment(amount, customerInfo);</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-12 text-center">
+            <a href="@Url.Action("CompareFees", "PaymentStrategy")" class="btn btn-primary mr-2">
+                <i class="fas fa-chart-line"></i> So sánh phí chi tiết
+            </a>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    code {
+        background-color: #f4f4f4;
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    pre {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        border-left: 4px solid #28a745;
+    }
+</style>

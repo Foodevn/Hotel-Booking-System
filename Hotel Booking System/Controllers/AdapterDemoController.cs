@@ -139,6 +139,119 @@ namespace Hotel_Booking_System.Controllers
             return View();
         }
 
+        // GET: AdapterDemo/DemoNew - New Adapter Pattern Demo
+        public IActionResult DemoNew()
+        {
+            decimal amount = 2500000; // 2.5 triệu VNĐ
+            string currency = "VND";
+            string customerInfo = "Booking #12345 - Nguyễn Văn A - Room 101";
+
+            var results = new List<GatewayDemoResult>();
+
+            // 1. VNPay Adapter
+            Console.WriteLine("\n=== Testing VNPay Adapter ===");
+            var vnpayGateway = new VNPayAdapter();
+            var vnpayResult = TestGatewayNew(vnpayGateway, amount, currency, customerInfo);
+            results.Add(vnpayResult);
+
+            // 2. MoMo Adapter
+            Console.WriteLine("\n=== Testing MoMo Adapter ===");
+            var momoGateway = new MoMoAdapter();
+            var momoResult = TestGatewayNew(momoGateway, amount, currency, customerInfo);
+            results.Add(momoResult);
+
+            // 3. Stripe Adapter
+            Console.WriteLine("\n=== Testing Stripe Adapter ===");
+            var stripeGateway = new StripeAdapter();
+            var stripeResult = TestGatewayNew(stripeGateway, amount, currency, customerInfo);
+            results.Add(stripeResult);
+
+            ViewBag.Results = results;
+            ViewBag.Amount = amount;
+            ViewBag.Currency = currency;
+
+            return View();
+        }
+
+        /// <summary>
+        /// Test một payment gateway thông qua adapter
+        /// </summary>
+        private GatewayDemoResult TestGatewayNew(IPaymentGateway gateway, decimal amount, string currency, string customerInfo)
+        {
+            var result = new GatewayDemoResult
+            {
+                GatewayName = gateway.GatewayName
+            };
+
+            // 1. Process Payment
+            bool paymentSuccess = gateway.ProcessPayment(amount, currency, customerInfo);
+            result.PaymentSuccess = paymentSuccess;
+
+            if (paymentSuccess)
+            {
+                // 2. Get Transaction ID
+                string transactionId = gateway.GetTransactionId();
+                result.TransactionId = transactionId;
+
+                // 3. Check Payment Status
+                var status = gateway.CheckPaymentStatus(transactionId);
+                result.PaymentStatus = status.ToString();
+
+                // 4. Get Payment URL
+                string paymentUrl = gateway.GetPaymentUrl(amount, "https://yourdomain.com/return");
+                result.PaymentUrl = paymentUrl;
+
+                // 5. Test Refund (optional)
+                decimal refundAmount = amount / 2; // Refund 50%
+                bool refundSuccess = gateway.RefundPayment(transactionId, refundAmount);
+                result.RefundSuccess = refundSuccess;
+                result.RefundAmount = refundAmount;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// So sánh các payment gateways mới
+        /// </summary>
+        public IActionResult CompareGatewaysNew()
+        {
+            var gateways = new List<IPaymentGateway>
+            {
+                new VNPayAdapter(),
+                new MoMoAdapter(),
+                new StripeAdapter()
+            };
+
+            var comparison = new List<GatewayComparison>();
+
+            foreach (var gateway in gateways)
+            {
+                comparison.Add(new GatewayComparison
+                {
+                    Name = gateway.GatewayName,
+                    SupportsRefund = true, // All adapters support refund
+                    SupportsStatusCheck = true,
+                    SupportsPaymentUrl = true,
+                    Description = GetGatewayDescription(gateway.GatewayName)
+                });
+            }
+
+            ViewBag.Comparison = comparison;
+            return View();
+        }
+
+        private string GetGatewayDescription(string gatewayName)
+        {
+            return gatewayName switch
+            {
+                "VNPay Gateway" => "Cổng thanh toán phổ biến tại Việt Nam, hỗ trợ thanh toán qua QR code",
+                "MoMo E-Wallet" => "Ví điện tử hàng đầu Việt Nam với nhiều ưu đãi",
+                "Stripe Payment" => "Cổng thanh toán quốc tế, hỗ trợ nhiều loại tiền tệ",
+                _ => "Payment gateway"
+            };
+        }
+
         #region Helper Methods
 
         /// <summary>
@@ -232,6 +345,32 @@ namespace Hotel_Booking_System.Controllers
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public string Example { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// Kết quả test gateway
+    /// </summary>
+    public class GatewayDemoResult
+    {
+        public string GatewayName { get; set; } = string.Empty;
+        public bool PaymentSuccess { get; set; }
+        public string TransactionId { get; set; } = string.Empty;
+        public string PaymentStatus { get; set; } = string.Empty;
+        public string PaymentUrl { get; set; } = string.Empty;
+        public bool RefundSuccess { get; set; }
+        public decimal RefundAmount { get; set; }
+    }
+
+    /// <summary>
+    /// So sánh gateways
+    /// </summary>
+    public class GatewayComparison
+    {
+        public string Name { get; set; } = string.Empty;
+        public bool SupportsRefund { get; set; }
+        public bool SupportsStatusCheck { get; set; }
+        public bool SupportsPaymentUrl { get; set; }
+        public string Description { get; set; } = string.Empty;
     }
 
     #endregion

@@ -1,0 +1,158 @@
+@{
+    ViewData["Title"] = "So sánh Payment Gateways";
+}
+
+<div class="container mt-5">
+    <h1 class="mb-4">
+        <i class="fas fa-balance-scale"></i> So sánh Payment Gateways
+    </h1>
+    <p class="lead">So sánh tính năng của các cổng thanh toán được tích hợp qua Adapter Pattern</p>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Bảng so sánh tính năng</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Gateway</th>
+                                <th>Mô tả</th>
+                                <th>Refund</th>
+                                <th>Status Check</th>
+                                <th>Payment URL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.Comparison)
+                            {
+                                <tr>
+                                    <td><strong>@item.Name</strong></td>
+                                    <td>@item.Description</td>
+                                    <td>
+                                        @if (item.SupportsRefund)
+                                        {
+                                            <span class="badge badge-success"><i class="fas fa-check"></i> Yes</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-danger"><i class="fas fa-times"></i> No</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.SupportsStatusCheck)
+                                        {
+                                            <span class="badge badge-success"><i class="fas fa-check"></i> Yes</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-danger"><i class="fas fa-times"></i> No</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.SupportsPaymentUrl)
+                                        {
+                                            <span class="badge badge-success"><i class="fas fa-check"></i> Yes</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-danger"><i class="fas fa-times"></i> No</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                <h5><i class="fas fa-info-circle"></i> Adapter Pattern Benefits</h5>
+                <ul>
+                    <li><strong>Unified Interface:</strong> Tất cả gateways đều implement cùng interface <code>IPaymentGateway</code></li>
+                    <li><strong>Easy Integration:</strong> Thêm gateway mới chỉ cần tạo adapter class mới</li>
+                    <li><strong>Flexible:</strong> Có thể switch giữa các gateways mà không thay đổi client code</li>
+                    <li><strong>Reusable:</strong> Adapter có thể được tái sử dụng ở nhiều nơi trong hệ thống</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-code"></i> Code Example</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Sử dụng bất kỳ gateway nào với cùng một interface:</h6>
+                    <pre><code>// Khởi tạo adapter
+IPaymentGateway gateway = new VNPayAdapter();
+// Hoặc: new MoMoAdapter();
+// Hoặc: new StripeAdapter();
+
+// Xử lý thanh toán - code giống nhau cho mọi gateway!
+bool success = gateway.ProcessPayment(
+    amount: 2500000,
+    currency: "VND",
+    customerInfo: "Booking #12345"
+);
+
+if (success)
+{
+    string txnId = gateway.GetTransactionId();
+    Console.WriteLine($"Transaction ID: {txnId}");
+    
+    // Check status
+    PaymentStatus status = gateway.CheckPaymentStatus(txnId);
+    Console.WriteLine($"Status: {status}");
+    
+    // Refund if needed
+    if (needRefund)
+    {
+        bool refunded = gateway.RefundPayment(txnId, 1250000);
+    }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12 text-center">
+            <a href="@Url.Action("DemoNew", "AdapterDemo")" class="btn btn-primary mr-2">
+                <i class="fas fa-play"></i> Xem Demo
+            </a>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    code {
+        background-color: #f4f4f4;
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    pre {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        border-left: 4px solid #28a745;
+    }
+</style>

@@ -1,0 +1,197 @@
+@{
+    ViewData["Title"] = "Adapter Pattern - Payment Gateways Demo";
+}
+
+<div class="container mt-5">
+    <h1 class="mb-4">
+        <i class="fas fa-plug"></i> Adapter Pattern Demo - Payment Gateways
+    </h1>
+    <p class="lead">Tích hợp nhiều cổng thanh toán khác nhau thông qua một interface thống nhất</p>
+
+    <div class="alert alert-info mb-4">
+        <h5><i class="fas fa-info-circle"></i> Thông tin test</h5>
+        <p><strong>Số tiền:</strong> @String.Format("{0:N0}", ViewBag.Amount) @ViewBag.Currency</p>
+        <p><strong>Mô tả:</strong> Booking #12345 - Nguyễn Văn A - Room 101</p>
+    </div>
+
+    @{
+        int index = 1;
+        foreach (var result in ViewBag.Results)
+        {
+            string cardClass = result.PaymentSuccess ? "border-success" : "border-danger";
+            string badgeClass = result.PaymentSuccess ? "badge-success" : "badge-danger";
+            
+            <div class="card mb-4 @cardClass">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        @index. @result.GatewayName
+                        <span class="badge @badgeClass float-right">
+                            @(result.PaymentSuccess ? "✓ Success" : "✗ Failed")
+                        </span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (result.PaymentSuccess)
+                    {
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-check-circle text-success"></i> Payment Processing</h6>
+                                <p><strong>Transaction ID:</strong> <code>@result.TransactionId</code></p>
+                                <p><strong>Status:</strong> <span class="badge badge-success">@result.PaymentStatus</span></p>
+                                <p><strong>Payment URL:</strong></p>
+                                <p class="small text-muted">@result.PaymentUrl</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-undo text-warning"></i> Refund Testing</h6>
+                                <p><strong>Refund Amount:</strong> @String.Format("{0:N0}", result.RefundAmount) VNĐ (50%)</p>
+                                <p><strong>Refund Status:</strong> 
+                                    @if (result.RefundSuccess)
+                                    {
+                                        <span class="badge badge-success">✓ Successful</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-danger">✗ Failed</span>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-danger"><i class="fas fa-exclamation-triangle"></i> Payment processing failed!</p>
+                    }
+                </div>
+            </div>
+            index++;
+        }
+    }
+
+    <!-- Adapter Pattern Explanation -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="alert alert-success">
+                <h5><i class="fas fa-lightbulb"></i> Adapter Pattern</h5>
+                <p><strong>Mô tả:</strong> Adapter Pattern cho phép các interface không tương thích làm việc cùng nhau. Nó chuyển đổi interface của một class thành interface khác mà client mong đợi.</p>
+                
+                <p><strong>Trong demo này:</strong></p>
+                <ul>
+                    <li><strong>Target Interface:</strong> <code>IPaymentGateway</code> - Interface thống nhất cho tất cả payment gateways</li>
+                    <li><strong>Adaptees:</strong> 
+                        <ul>
+                            <li><code>VNPayExternalAPI</code> - API gốc của VNPay (incompatible interface)</li>
+                            <li><code>MoMoExternalSDK</code> - SDK gốc của MoMo (incompatible interface)</li>
+                            <li><code>StripeExternalClient</code> - Client gốc của Stripe (incompatible interface)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Adapters:</strong>
+                        <ul>
+                            <li><code>VNPayAdapter</code> - Chuyển đổi VNPay API sang IPaymentGateway</li>
+                            <li><code>MoMoAdapter</code> - Chuyển đổi MoMo SDK sang IPaymentGateway</li>
+                            <li><code>StripeAdapter</code> - Chuyển đổi Stripe Client sang IPaymentGateway</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p><strong>Lợi ích:</strong></p>
+                <ul>
+                    <li>✅ <strong>Tích hợp dễ dàng:</strong> Thêm payment gateway mới không ảnh hưởng code cũ</li>
+                    <li>✅ <strong>Interface thống nhất:</strong> Client code chỉ cần biết IPaymentGateway</li>
+                    <li>✅ <strong>Dễ thay thế:</strong> Đổi payment gateway chỉ cần thay adapter</li>
+                    <li>✅ <strong>Tái sử dụng:</strong> Có thể dùng lại external libraries mà không sửa code của chúng</li>
+                    <li>✅ <strong>SOLID:</strong> Tuân thủ Dependency Inversion Principle</li>
+                </ul>
+
+                <p><strong>Sử dụng:</strong></p>
+                <pre><code>// Chọn adapter
+IPaymentGateway gateway = new VNPayAdapter();
+
+// Sử dụng thống nhất
+bool success = gateway.ProcessPayment(amount, "VND", "Customer Info");
+string txnId = gateway.GetTransactionId();
+PaymentStatus status = gateway.CheckPaymentStatus(txnId);
+
+// Đổi adapter khác - code client không thay đổi!
+gateway = new StripeAdapter();
+success = gateway.ProcessPayment(amount, "VND", "Customer Info");</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Architecture Diagram -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-sitemap"></i> Kiến trúc Adapter Pattern</h5>
+                </div>
+                <div class="card-body">
+                    <pre class="bg-light p-3">
+┌─────────────────────────────────────────────────────────────┐
+│                         Client Code                          │
+│              (Booking System, Payment Controller)            │
+└────────────────────────┬────────────────────────────────────┘
+                         │ uses
+                         ▼
+              ┌──────────────────────┐
+              │  IPaymentGateway     │ (Target Interface)
+              ├──────────────────────┤
+              │ + ProcessPayment()   │
+              │ + GetTransactionId() │
+              │ + CheckStatus()      │
+              │ + RefundPayment()    │
+              └──────────┬───────────┘
+                         │ implements
+        ┌────────────────┼────────────────┐
+        ▼                ▼                ▼
+┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+│VNPayAdapter  │ │ MoMoAdapter  │ │StripeAdapter │
+├──────────────┤ ├──────────────┤ ├──────────────┤
+│- _vnpayAPI   │ │- _momoSDK    │ │- _stripeClient│
+└──────┬───────┘ └──────┬───────┘ └──────┬───────┘
+       │ adapts         │ adapts         │ adapts
+       ▼                ▼                ▼
+┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+│VNPayExternal │ │MoMoExternal  │ │StripeExternal│
+│API           │ │SDK           │ │Client        │
+│(Adaptee)     │ │(Adaptee)     │ │(Adaptee)     │
+└──────────────┘ └──────────────┘ └──────────────┘
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12 text-center">
+            <a href="@Url.Action("CompareGatewaysNew", "AdapterDemo")" class="btn btn-primary mr-2">
+                <i class="fas fa-balance-scale"></i> So sánh Gateways
+            </a>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    code {
+        background-color: #f4f4f4;
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    pre {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        border-left: 4px solid #28a745;
+        overflow-x: auto;
+    }
+</style>
